@@ -17,7 +17,7 @@ RNA:
 * Trim RNA sequences (Trimmomatic) 
 * Read quality control, after trim! (FastQC)
 * Compare with data given already trimmed 
-* align RNA (BWA 5h) from both environment and count reads mapped to CDSs of  3 other acidophiles. 
+* align RNA (BWA 5h) from both environment and count reads mapped to CDSs of 3 acidophiles, including the genome of L. Ferriphilum that will have been assembeled in the DNA steps (see above). 
 * Check number of reads annotated to which gene (htseq 8h) → checking differential expression levels. Paper : count reads mapped to CDSs of  3 other acidophiles. 
 
 ### Time plan
@@ -28,7 +28,7 @@ The following table (Tabel 1) shows the hard deadlines of the project as well as
 
 ||v12|v13|v14|v15|v16|v17|v18|v19|v20|v21|
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-|Internal deadlines|||Genome assembly and Quality check|Annotate genome|Trimmed RNA and Quality check|align and map RNA|All analysis done||||
+|Internal deadlines||||Genome assembly and Quality check|Annotate genome|Trimmed RNA and Quality check|align and map RNA|All analysis done|||
 |Deadlines||Project Plan||Lab checkup|||Lab checkup||Hand in|Presentation|
 
 _Tabel 1, Timetable of project deadlines and internal deadlines._
