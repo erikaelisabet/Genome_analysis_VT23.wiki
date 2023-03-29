@@ -36,7 +36,7 @@ _Tabel 1, Timetable of project deadlines and internal deadlines._
 ### Data Management
 The data, raw as well as generated, will be organized in three main folders presented below. 
 
-Data - With subfolders: raw_data, data_preprocessed,  metadata
+Data - With subfolders: raw_data, preprocessed_data,  meta_data
 
 Code - One script file per area of the analysis. Names such as 01_trimming.py, 02_assembly.py 
 
