@@ -6,7 +6,7 @@ In order to answer the questions of interest and reach the project goal the foll
 ### Method
 DNA:  
 * Read quality control! (FastQC)
-* Assemble 8 longreads from PacBio to a whole genome, trimming is included (Canu 11h)
+* Assemble 6 longreads from PacBio to a whole genome, trimming is included (Canu 11h)
 * Check quality of the assembly (Quast and MUMmerplot)
 * Annotate genes of the genome (Prokka and  if interest: eggNOGmapper)
 * evaluate genome 
