@@ -40,4 +40,4 @@ Data - With subfolders: raw_data, preprocessed_data,  meta_data
 
 Code - One script file per area of the analysis. Names such as 01_trimming.py, 02_assembly.py 
 
-Analyses - with subfolders: 01_DNA_preprocessing, 02_DNA_genome assembly, 03_DNA_gene_annotation, 04_RNA_preprocessing, 05_RNA_aligning 
+Analyses - with subfolders:  01_DNA_genome assembly, 02_DNA_gene_annotation, 03_RNA_preprocessing, 04_RNA_aligning 
