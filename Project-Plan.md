@@ -5,12 +5,11 @@ In order to answer the questions of interest and reach the project goal the foll
 
 ### Method
 DNA:  
-* Read quality control! (FastQC)
 * Assemble longreads from PacBio to a whole genome, trimming is included (Canu 11h)
 * Check quality of the assembly (Quast and MUMmerplot)
 * Annotate genes of the genome (Prokka and  if interest: eggNOGmapper)
-* evaluate genome 
 * Synteny comparison with a closely related genome. (Blastn)
+
 
 RNA: 
 * Read quality control, before trim! (FastQC)
@@ -18,7 +17,8 @@ RNA:
 * Read quality control, after trim! (FastQC)
 * Compare with data given already trimmed 
 * align RNA (BWA 5h) from both environment and count reads mapped to CDSs of 3 acidophiles, including the genome of L. Ferriphilum that will have been assembeled in the DNA steps (see above). 
-* Check number of reads annotated to which gene (htseq 8h) → checking differential expression levels. Paper : count reads mapped to CDSs of  3 other acidophiles. 
+* Check number of reads annotated to which gene (htseq 8h)
+* Checking differential expression levels.(DESeq2) Paper : count reads mapped to CDSs of 3 other acidophiles including the newly assembled genome from the DNA part. 
 
 ### Time plan
 Possible bottlenecks of the project is the Longread assembly done with Canu software taking 11h. This step apart from taking multiple hours it self must be carefully set up and tested so that all pre analysis steps are made correctly. The long analysis must not have to be made again due to faulty results. Hence a lot of time must be spent on making sure  the input and parameters are correctly set. 
