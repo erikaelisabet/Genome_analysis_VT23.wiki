@@ -16,6 +16,8 @@ Moving info about raw data onto uppmax (stand in local computer):
 rsync -P /Users/erikaelisabet/Downloads/SraRunTable.txt erikali@rackham.uppmax.uu.se:/home/erikali/Genome_analysis_VT23/data/meta_data
 
 ## Canu assembly preparation 
+
+
 https://www.uppmax.uu.se/resources/software/installed-software/ - link to uppmax softwhere 
 module load canu 
 canu help - for information
@@ -100,3 +102,7 @@ your own username):
 $ squeue -M snowy -u username
 $ jobinfo -M snowy -u username
 11
+
+
+2023-04-11
+1. trying: -maxThreads=2 and -corMemory=16000
