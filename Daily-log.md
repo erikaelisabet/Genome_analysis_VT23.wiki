@@ -34,7 +34,7 @@ canu help - for information
 module load bioinfo-tools
 module load canu
 
-# Your commands
+#Your commands
 export outdir = /home/erikali/Genome_analysis_VT23/analyses/01_DNA_ass
 canu \
 -d outdir \ 
@@ -46,7 +46,7 @@ genomeSize=2.41 \
 
 
 
-### Quality check (only RNA, do later): 
+## Quality check (only RNA, do later): 
 quality check with fastQC
 
 modules must be loaded each time: 
