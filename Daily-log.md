@@ -30,11 +30,12 @@ canu help - for information
 #SBATCH -J canu_job
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user Erika.Lindberg.3300@student.uu.se
-# Load modules
+
+.Load modules
 module load bioinfo-tools
 module load canu
 
-#Your commands
+.Your commands
 export outdir = /home/erikali/Genome_analysis_VT23/analyses/01_DNA_ass
 canu \
 -d outdir \ 
@@ -66,11 +67,12 @@ Info running fastQC: https://nbisweden.github.io/workshop-ngsintro/2011/lab_qc.h
 #SBATCH -J 01_qual_DNA
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user Erika.Lindberg.3300@student.uu.se
-# Load modules
+
+.Load modules
 module load bioinfo-tools
 module load FastQC/0.11.8
 
-# Your commands
+.Your commands
 fastqc -q *.fq
 
 <Command_2...>
