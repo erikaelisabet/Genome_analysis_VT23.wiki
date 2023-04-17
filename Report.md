@@ -1,2 +1,9 @@
-## Method
-Write everything you do here!
+##Assembly
+###Canu
+##Assemble quality 
+###Quast 
+###Mummerplot
+
+##Annotation
+###Prokka
+
