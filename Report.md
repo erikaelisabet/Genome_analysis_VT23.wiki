@@ -1,11 +1,12 @@
+# Novel genome assembly
 ## Assembly
-L F is a .. prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. 
+Leptospirillum ferriphilum is a mineral oxidizing prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. 
 This step was done with Canu.
 
 ### Canu
 canu -d $OUTPUTPATH -p LFerriphilum genomeSize=2.6m useGrid=false maxThreads=4 -raw -pacbio $INPUT
 
-The  
+
 
 
 ## Assemble quality 
@@ -34,6 +35,14 @@ gnuplot mumer_file.gp
 
 ## Annotation
 ### Prokka
+
+
+# Expession level 
+The RNA rawdata was obtained by paired end illumina sequencing with the Illumina TruSeq Stranded total RNA kit as library. (KÄLLA, paper)
+ Library preparation was performed with
+the Illumina TruSeq Stranded total RNA kit. Paired-end sequencing was performed on one HiSeq2500
+lane for a total of five L. ferriphilumT samples, three from continuous cultures and two successful extracts
+from batch cultures with chalcopyrite. 
 
 ### Trimmomatic run
 Trimming of only untrimmed experiment ERR2036629
@@ -66,6 +75,7 @@ Sequence length 36-126
 
  
 ### fastqc, trimmed_raw
+>>Basic Statistics      pass
 Filename        ERR2036629_P1.trim.fastq.gz
 File type       Conventional base calls
 Encoding        Sanger / Illumina 1.9
@@ -81,4 +91,21 @@ Sequence length 40-126
 ### BWA
 With BWA, using a reference genome and the paired end pre-trimmed RNA sequences.    
 
+
+## Synteny comparison
+### balstn
+
+makeblastdb -in $REFERENCE -dbtype nucl -out DB_with_ref
+
+# Your commands
+# Run blast
+blastn -db DB_with_ref \
+-query $INPUT \
+-outfmt 6 \
+-out $OUTPUT/nblast_out.txt \
+-num_threads 4 \
+
+## ACT- Artemis comparison tool
+
+![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/act.png)
 
