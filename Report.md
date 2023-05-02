@@ -1,8 +1,14 @@
 ## Assembly
+The assembling of the long reads into contigs where done with the help of Canu. 
+
 ### Canu
+
 ## Assemble quality 
+After the assembly of the contigs longreads the quality of the the assembly was done bot by Quast and mummerplot. 
 ### Quast 
+The assembly was done into one big () and two very small () contigs. The two smaller is assumed to be noise. 
 ### Mummerplot
+
 
 ## Annotation
 ### Prokka
