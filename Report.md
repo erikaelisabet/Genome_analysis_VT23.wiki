@@ -1,13 +1,33 @@
 ## Assembly
-The assembling of the long reads into contigs where done with the help of Canu. 
+L F is a .. prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. 
+This step was done with Canu.
 
 ### Canu
+canu -d $OUTPUTPATH -p LFerriphilum genomeSize=2.6m useGrid=false maxThreads=4 -raw -pacbio $INPUT
+
+The  
+
 
 ## Assemble quality 
 After the assembly of the contigs longreads the quality of the the assembly was done bot by Quast and mummerplot. 
 ### Quast 
 The assembly was done into one big (2 565 990) and 36 very small contigs assumed to be noise. 
-### Mummerplot
+
+quast.py $INPUT -R $REFERENCE -o $OUTPUT
+
+### Mummer
+
+mummer -mum -b -c $REFERENCE $INPUT > $OUTPUT/mumer_file.mums
+
+###Mummerplot
+
+mummerplot \
+-Q $INPUT \
+-R $REFERENCE \
+$OUTPUT/mumer_file.mums \
+-p mumer_file --png
+
+gnuplot mumer_file.gp
 
 
 ## Annotation
@@ -58,3 +78,5 @@ Sequence length 40-126
 ## Mapping
 ### BWA
 With BWA, using a reference genome and the paired end pre-trimmed RNA sequences.    
+
+
