@@ -30,6 +30,8 @@ $OUTPUT/mumer_file.mums \
 gnuplot mumer_file.gp
 
 
+![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/mumer_file.png)
+
 ## Annotation
 ### Prokka
 
