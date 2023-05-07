@@ -3,20 +3,16 @@
 Leptospirillum ferriphilum is a mineral oxidizing prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. 
 This step was done with Canu.
 
-### Canu
-canu -d $OUTPUTPATH -p LFerriphilum genomeSize=2.6m useGrid=false maxThreads=4 -raw -pacbio $INPUT
-
-
+The script can be seen here *linkkkk* with canu parameters such as genomesize = 2.6m to match with the approximate size of the L.ferriphilum, -raw and -bacbio indicating we have raw reads gained from pacbio sequencing to work with.
 
 
 ## Assemble quality 
 After the assembly of the contigs longreads the quality of the the assembly was done bot by Quast and mummerplot. 
 ### Quast 
-The assembly was done into one big (2 565 990) and 36 very small contigs assumed to be noise. 
-
-quast.py $INPUT -R $REFERENCE -o $OUTPUT
+The assembly was done into one big (2 565 990) contig and multiple more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. 
 
 ### Mummer
+By using mummer and mummerplot for visualisation a comparison of a reference allignment and the newly generated alignment is done (fig 1). 
 
 mummer -mum -b -c $REFERENCE $INPUT > $OUTPUT/mumer_file.mums
 
