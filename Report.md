@@ -1,7 +1,8 @@
 # Novel genome assembly
+Leptospirillum ferriphilum is a mineral oxidizing prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. 
+
 ## Assembly
-Leptospirillum ferriphilum is a mineral oxidizing prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. 
-This step was done with Canu.
+The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. This step was done with Canu.
 
 The script can be seen here *linkkkk* with canu parameters such as genomesize = 2.6m to match with the approximate size of the L.ferriphilum, -raw and -bacbio indicating we have raw reads gained from pacbio sequencing to work with.
 
