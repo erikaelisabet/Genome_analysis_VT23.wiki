@@ -70,7 +70,8 @@ lane for a total of five L. ferriphilumT samples, three from continuous cultures
 from batch cultures with chalcopyrite. 
 
 ### Trimmomatic run
-Trimming of only untrimmed experiment ERR2036629
+As trimmed RNA read was given in this projevt. Only one of the experiments (ERR2036629) was trimmed by trimmomatic to save time. The results of the trim of this read is below compared to the pretrimminig of the verysame read given from start to see if the trimmomatic job seem to cut the reads in a proper way.
+ 
 * How many reads have been discarded after trimming?
 * How can this affect your future analyses and results?
 * How is the quality of your data after trimming?
@@ -154,8 +155,7 @@ dependence as well as look at possible differential expressions of the samples t
 
 makeblastdb -in $REFERENCE -dbtype nucl -out DB_with_ref
 
-# Your commands
-# Run blast
+
 blastn -db DB_with_ref \
 -query $INPUT \
 -outfmt 6 \
