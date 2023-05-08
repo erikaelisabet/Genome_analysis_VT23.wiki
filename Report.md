@@ -8,7 +8,7 @@ The script can be seen here *linkkkk* with canu parameters such as genomesize = 
 
 
 ## Assemble quality 
-After the assembly of the contigs longreads the quality of the the assembly was done bot by Quast and mummerplot. 
+After the assembly of the contigs longreads the quality of the the assembly was done both by Quast and mummerplot. 
 ### Quast 
 The assembly was done into one big (2 565 990) contig and multiple more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. 
 
@@ -86,8 +86,15 @@ Sequence length 40-126
 
 ## Mapping
 ### BWA
-With BWA, using a reference genome and the paired end pre-trimmed RNA sequences.    
+With BWA, using a reference genome and the paired end pre-trimmed RNA sequences.   
 
+## read counts and visualisation
+From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressionparts was counted and label in accordance with the annotated genome gained from prokka.The input gff file gontaining the sequences was prior to the analysis manualy pruned of the longer nucleotide se With the typequnce at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file, and -s reverse due to our input data format origining from paied end illumna sequencing. ?????? 
+
+Choice of  rverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
+
+After the reads hade been counted and labeled the output of all the experiments where put into a dataframe including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
+dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
 
 ## Synteny comparison
 ### balstn
