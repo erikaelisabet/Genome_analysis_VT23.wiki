@@ -65,6 +65,7 @@ As trimmed RNA read was given in this projevt. Only one of the experiments (ERR2
  
 * How many reads have been discarded after trimming?
 
+24 278 349 untrimmed reads where present from the raw data. Post trimming from the autours of the paper (källla) 21 793 091 reads where left. hence .... reads where excluded for experiment ERRR...29. my trimming did not remove quite as many reads. only ... of the reads was removed.  post trimming (pre trimmed). 23 753 107 trimmed by me. 
 
 * How can this affect your future analyses and results?
 * How is the quality of your data after trimming?
