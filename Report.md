@@ -24,12 +24,15 @@ By using mummer and mummerplot for visualisation a comparison of a reference ali
 The figures straight lines show that the reference and the newly assembled genome is the same in those parts. they have a negative slope only due to one of the sequences are reversed in sequence order.   
 
 * What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+The N50 score is the same length as the biggest contig, 2565990bp. Which is good since it is a measure of the shortest contig at 50% of the total assembly length, however this was quite expected since the assembly was anticipated to consist of one big contig. For the large contig there is 0.00 mismatches reported per 100bp which is good. with the smaller contigs not excluded 0.016 mismatches per 100bp where detected.  
 
 * How does your assembly compare with the reference assembly? What can have caused the differences?
+The reference length is about the same length as the big contig along with the second biggest one, however the smaller one at about 500 is probably not part of the genome, but noise. although the reference length similarly when included is inicating that it might acctualy be part of the Leptospirillum ferriphilum genome. However the difference in length could also come from structural variations beteen our assembly and the reference. Our bacteria might lack some parts of the genome, for example through delitarious events, that our reference still withhold. also to bare in mind we dont know much about the quality of the reference genome and it might have been assembled in a very different way than ours. The "true" genome sequence is not necessarily the reference genome.  
+
+The GC content of the reference (54.14%) and our assembly (54.10%) is also very similar indicating a reasonable assembly. 
+
 * Why do you think your assembly is better/worse than the public one?
-* When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
-* Is this expected?
-* Does that mean your assembly is bad? Why?
+
 
 ## Annotation
 ### Prokka
