@@ -6,16 +6,13 @@ The first step of reatching the goal of assemblying the prokyotes genom and inve
 
 The script can be seen here *linkkkk* with canu parameters such as genomesize = 2.6m to match with the approximate size of the L.ferriphilum, -raw and -bacbio indicating we have raw reads gained from pacbio sequencing to work with.
 
-* What information can you get from the plots and reports given by the assembler (if you get any)?
-* What intermediate steps generate informative output about the assembly?
 * How many contigs do you expect? How many do you obtain?
-* What is the difference between a ‘contig’ and a ‘unitig’?
-* What is the difference between a ‘contig’ and a ‘scaffold’?
-* What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer? 30
 
+One long contig, aka a unitig including all genome data where expected since the long read inputs should be able to cover repetative sequences for example that otherwise could make up for uncertainties on genome order and such. However, the canu contig output obtained withheld not only a big contig but also multiple small ones. Theese ones might be contaminants of the  reads, such as noice and errors from the sequencing step and is ignored throughout the further evaluation and use of the genome. 
 
 
 ## Assemble quality 
+
 After the assembly of the contigs longreads the quality of the the assembly was done both by Quast and mummerplot. 
 ### Quast 
 The assembly was done into one big (2 565 990) contig and multiple more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. 
