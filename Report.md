@@ -24,9 +24,11 @@ By using mummer and mummerplot for visualisation a comparison of a reference ali
 The figures straight lines show that the reference and the newly assembled genome is the same in those parts. they have a negative slope only due to one of the sequences are reversed in sequence order.   
 
 * What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
 The N50 score is the same length as the biggest contig, 2565990bp. Which is good since it is a measure of the shortest contig at 50% of the total assembly length, however this was quite expected since the assembly was anticipated to consist of one big contig. For the large contig there is 0.00 mismatches reported per 100bp which is good. with the smaller contigs not excluded 0.016 mismatches per 100bp where detected.  
 
 * How does your assembly compare with the reference assembly? What can have caused the differences?
+
 The reference length is about the same length as the big contig along with the second biggest one, however the smaller one at about 500 is probably not part of the genome, but noise. although the reference length similarly when included is inicating that it might acctualy be part of the Leptospirillum ferriphilum genome. However the difference in length could also come from structural variations beteen our assembly and the reference. Our bacteria might lack some parts of the genome, for example through delitarious events, that our reference still withhold. also to bare in mind we dont know much about the quality of the reference genome and it might have been assembled in a very different way than ours. The "true" genome sequence is not necessarily the reference genome.  
 
 The GC content of the reference (54.14%) and our assembly (54.10%) is also very similar indicating a reasonable assembly. 
@@ -62,6 +64,8 @@ from batch cultures with chalcopyrite.
 As trimmed RNA read was given in this projevt. Only one of the experiments (ERR2036629) was trimmed by trimmomatic to save time. The results of the trim of this read is below compared to the pretrimminig of the verysame read given from start to see if the trimmomatic job seem to cut the reads in a proper way.
  
 * How many reads have been discarded after trimming?
+
+
 * How can this affect your future analyses and results?
 * How is the quality of your data after trimming?
 * What do the LEADING, TRAILING and SLIDINGWINDOW options do?
