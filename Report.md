@@ -15,28 +15,17 @@ One long contig, aka a unitig including all genome data where expected since the
 
 After the assembly of the contigs longreads the quality of the the assembly was done both by Quast and mummerplot. 
 ### Quast 
-The assembly was done into one big (2 565 990) contig and multiple more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. 
+The assembly was done into one big (2 565 990) contig and multiple more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I set the the parameter --min-contig to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The full report with N50 values, GC content etc can be found HERE (report.pdf). 
 
 ### Mummer
-By using mummer and mummerplot for visualisation a comparison of a reference allignment and the newly generated alignment is done (fig 1). 
-
-mummer -mum -b -c $REFERENCE $INPUT > $OUTPUT/mumer_file.mums
-
-###Mummerplot
-
-mummerplot \
--Q $INPUT \
--R $REFERENCE \
-$OUTPUT/mumer_file.mums \
--p mumer_file --png
-
-gnuplot mumer_file.gp
-
+By using mummer and mummerplot for visualisation a comparison of a reference alignment and the newly generated alignment is done (fig 1) to get yet another measure of the alignment quality. 
 
 ![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/mumer_file.png)
+The figures straight lines show that the reference and the newly assembled genome is the same in those parts. they have a negative slope only due to one of the sequences are reversed in sequence order.   
 
 * What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-* How does your assembly compare with the reference assembly? What can havecaused the differences?
+
+* How does your assembly compare with the reference assembly? What can have caused the differences?
 * Why do you think your assembly is better/worse than the public one?
 * When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
 * Is this expected?
