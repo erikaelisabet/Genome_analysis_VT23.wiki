@@ -8,7 +8,17 @@ The script can be seen here *linkkkk* with canu parameters such as genomesize = 
 
 * How many contigs do you expect? How many do you obtain?
 
-One long contig, aka a unitig including all genome data where expected since the long read inputs should be able to cover repetative sequences for example that otherwise could make up for uncertainties on genome order and such. However, the canu contig output obtained withheld not only a big contig but also multiple small ones. Theese ones might be contaminants of the  reads, such as noice and errors from the sequencing step and is ignored throughout the further evaluation and use of the genome. 
+One long contig, aka a unitig including all genome data where expected since the long read inputs should be able to cover repetative sequences for example that otherwise could make up for uncertainties on genome order and such. However, the Canu output withheld not only a big contig buttwo more smaller ones. One of there match the what the authors (KÄLLA ) thaught could belong to a putative phage. the third and smallest one might be the outcome of contaminants from within the reads, such as noice and errors from the sequencing step. 
+
+
+| tigLen     | coverage |
+| ----------- | ----------- |
+| 49619     | 10.49|
+| 2565990  | 22.93  |
+| 20477 | 1.00   |
+
+https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/canu_out/LFerriphilum.contigs.layout.tigInfo
+
 
 
 ## Assemble quality 
