@@ -96,17 +96,20 @@ As trimmed RNA read was given in this project. Only one of the experiments (ERR2
  
 * How many reads have been discarded after trimming?
 
-24 278 349 untrimmed reads where present in the raw data. Post trimming from the autours of the paper (källla) 21 793 091 reads where left. Meaning 2 485 258 reads where excluded for experiment ERR2036629. The trimming made in my analysis did not remove quite as many reads. Only 525 242 of the reads was removed leaving 23 753 107. 
+24 278 349 untrimmed reads where present in the raw data. Post trimming from the autours of the paper (källla) 21 793 091 reads where left. Meaning 2 485 258 reads where excluded for experiment ERR2036629. The trimming made in my analysis did not remove quite as many reads. Only 525 242 of the reads was removed leaving 23 753 107. S. Christel et al. did use both a higher threshold for LEADING and TRAILING at 20 which most likely caused more reads to go beneath the minimum length (in the reference study set to 40) and hence less reads where kept.  
 
 * How can this affect your future analyses and results?
 
-Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equaly from the parts of the genome and can hence caused an untrue expression distribution in later steps.
- 
+Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equally from the parts of the genome and can hence caused an untrue expression distribution in later steps.
 
 ### fastqc result
 Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article (to me raw data). We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
 
+
 ### fastqc, untrimmed
+
+The full report can be shown here [fastqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/fastqc_report.html)
+
 Basic Statistics 
 * Total Sequences 24278349
 * Sequences flagged as poor quality       0
@@ -121,6 +124,8 @@ Fig 3. untrimmed RNA sequences adaptor content
 
 ### fastqc, trimmed by trimmomatic
 
+The full report can be shown here [fastqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/fastqc_report.html)
+
 Basic Statistics  
 * Total Sequences 23753107
 * Sequences flagged as poor quality       0
@@ -134,6 +139,7 @@ Fig 4. trimmed RNA sequences from this analysis phred quality score
 Fig 5. trimmed RNA sequences from this analysis adapter content
 
 ### fastqc, trimmed_raw
+The full report can be shown here  [fastqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/fastqc_report.html)
 
 Basic Statistics 
 * Total Sequences 21793091
