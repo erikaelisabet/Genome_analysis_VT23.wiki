@@ -100,39 +100,40 @@ Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimm
 
 ### fastqc, untrimmed
 
-The full report can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/multiqc_report.html)
+The full report of all samples can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/multiqc_report.html)
 
-Basic Statistics 
+Basic Statistics of sample ERR2036629
 * Total Sequences 24278349
 * Sequences flagged as poor quality       0
 * Sequence length 126
 * %GC     56
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/per_base_quality.png)
-Fig 2. untrimmed RNA sequences phred quality score 
+Fig 2. untrimmed RNA sequences of sample ERR2036629 phred quality score 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/adapter_content.png)
-Fig 3. untrimmed RNA sequences adaptor content
+Fig 3. untrimmed RNA sequences of sample ERR2036629 adaptor content
 
-### fastqc, trimmed by trimmomatic
+### fastqc, trimmed in analysis
 
-The full report can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/multiqc_report.html)
+The full report of all samples can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/multiqc_report.html)
 
-Basic Statistics  
+Basic Statistics of sample ERR2036629
 * Total Sequences 23753107
 * Sequences flagged as poor quality       0
 * Sequence length 36-126
 * %GC     56
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/Images/per_base_quality.png)
-Fig 4. trimmed RNA sequences from this analysis phred quality score 
+Fig 4. trimmed RNA sequences from this analysis of sample ERR2036629 phred quality score 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/Images/adapter_content.png)
-Fig 5. trimmed RNA sequences from this analysis adapter content
+Fig 5. trimmed RNA sequences from this analysis of sample ERR2036629 adapter content
 
-### fastqc, trimmed_raw
-The full report can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/multiqc_report.html)
-Basic Statistics 
+### fastqc, trimmed_article
+The full report of all samples can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/multiqc_report.html)
+
+Basic Statistics of sample ERR2036629
 * Total Sequences 21793091
 * Sequences flagged as poor quality       0
 * Sequence length 40-126
@@ -140,10 +141,10 @@ Basic Statistics
 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/per_base_quality.png)
-Fig 6. trimmed RNA sequences from S. christel et al phred quality score. 
+Fig 6. trimmed RNA sequences from S. christel et al of sample ERR2036629 phred quality score. 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/adapter_content.png)
-Fig 7. trimmed RNA sequences from S. christel et al adapter content
+Fig 7. trimmed RNA sequences from S. christel et al of sample ERR2036629 adapter content
 
 From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads however i does not remove as much adapter content as the trimming steps made by S. christel et al. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
 
@@ -154,9 +155,10 @@ With BWA, using the genome assembled and annotated on the first part of the anal
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
 By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping)
-For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in good quality to be recognized.  similar percentage of mapped sequences can be seen for all samples 
+For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
-* What percentage of reads map to genes?
+* What percentage of reads map to genes? 
+#(look at end of HTseq output )
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
 
