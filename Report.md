@@ -61,18 +61,21 @@ By taking the contigs assembled by Canu and put it through the prokka pipeline t
 
 # Synteny comparison
 ### balstn
-the annotated genome is blasted to Leptospirillum ferriphilum YSK chromosome to make a synteny comparison between the two species. -outfmt  is set to 6 to get the output to be in pairwise alignment format and number of threds set to 4. 
+The annotated genome is blasted to Leptospirillum ferriphilum YSK chromosome to make a synteny comparison between the two species. -outfmt  is set to 6 to get the output to be in pairwise alignment format and number of threads set to 4. 
 
-
-* How relevant is the output format that you choose?
 * How do the resulting hits vary when you change the minimum e-value?
+
 * How is the alignment score calculated?
+
 * How important is the number of threads when you blast against a database, or against a particular sequence?
 
 
 ## ACT- Artemis comparison tool
 
 ![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/act.png)
+Fig 2. Viualisation of synteny comparison to Leptospirillum ferriphilum YSK chromosome.
+
+Figure 2 show what the synteny are very conserved between the different strains of bacteria. It is reversed due to the comparison is made between sequences of different direction of the genome, the whole genome is hence not inverted. However, part of the genome seem to have shifted position (see left part of figure 2) which imply some genenome rearrangement between the two stains. 
 
 
 # Expession level 
