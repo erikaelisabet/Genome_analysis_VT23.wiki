@@ -92,49 +92,48 @@ Since some reads are excluded we have to be aware in further steps that the dist
 Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article (to me raw data). We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
 
 ### fastqc, untrimmed
->>Basic Statistics      pass
-#Measure        Value
-Filename        ERR2036629_1.fastq.gz
-File type       Conventional base calls
-Encoding        Sanger / Illumina 1.9
-Total Sequences 24278349
-Sequences flagged as poor quality       0
-Sequence length 126
-%GC     56
+Basic Statistics 
+* Total Sequences 24278349
+* Sequences flagged as poor quality       0
+* Sequence length 126
+* %GC     56
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/per_base_quality.png)
+Fig 2. untrimmed RNA sequences phred quality score 
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/adapter_content.png)
+Fig 3. 
 
 ### fastqc, trimmed by trimmomatic
->>Basic Statistics      pass
-#Measure        Value
-Filename        trimmed_ERR2036629_1P.fastq.gz
-File type       Conventional base calls
-Encoding        Sanger / Illumina 1.9
-Total Sequences 23753107
-Sequences flagged as poor quality       0
-Sequence length 36-126
-%GC     56
+
+Basic Statistics  
+* Total Sequences 23753107
+* Sequences flagged as poor quality       0
+* Sequence length 36-126
+* %GC     56
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/Images/per_base_quality.png)
+Fig 4. trimmed RNA sequences from this analysis phred quality score 
 
- 
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/Images/adapter_content.png)
+Fig 5. trimmed RNA sequences from this analysis adapter content
+
 ### fastqc, trimmed_raw
->>Basic Statistics      pass
-Filename        ERR2036629_P1.trim.fastq.gz
-File type       Conventional base calls
-Encoding        Sanger / Illumina 1.9
-Total Sequences 21793091
-Sequences flagged as poor quality       0
-Sequence length 40-126
-%GC     56
->>END_MODULE
+
+Basic Statistics 
+* Total Sequences 21793091
+* Sequences flagged as poor quality       0
+* Sequence length 40-126
+* %GC     56
+
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/per_base_quality.png)
+Fig 6. trimmed RNA sequences from S. christel et al phred quality score. 
 
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/adapter_content.png)
+Fig 7. trimmed RNA sequences from S. christel et al adapter content
 
-from the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads. 
-
-The matter of tradeoff must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
+From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
 
 * What is the structure of a FASTQ file?
 * How is the quality of the data stored in the FASTQ files? How are paired readsidentified?
