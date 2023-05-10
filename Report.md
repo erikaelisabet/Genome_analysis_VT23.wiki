@@ -50,20 +50,17 @@ The GC content of the reference (54.14%) and our assembly (54.10%) is also very 
 
 ## Annotation
 ### Prokka
-By taking the contigs assembled by canu and put it through the prokka pipeline the target genome was annotated. Parametrs such as --genus Leptospirillum --species ferriphilum --strain DSM_14647 --gram neg and --usegenus was set and both structural and functional annotations were set based on predictions and identification of encoding elements throughout the genome. 
+By taking the contigs assembled by Canu and put it through the prokka pipeline the target genome was annotated. Parametrs such as --genus Leptospirillum --species ferriphilum --strain DSM_14647 --gram neg and --usegenus was set and both structural and functional annotations were set based on predictions and identification of encoding elements throughout the genome. The following list sums up the annotation of the genome.  
 
-
-.txt showing 
-organism: Leptospirillum ferriphilum DSM_14647
-contigs: 3
-bases: 2636086
-CDS: 2651
-CRISPR: 1
-gene: 2706
-rRNA: 6
-tRNA: 48
-tmRNA: 1
-
+* organism: Leptospirillum ferriphilum DSM_14647
+* contigs: 3
+* bases: 2636086
+* CDS: 2651
+* CRISPR: 1
+* gene: 2706
+* rRNA: 6
+* tRNA: 48
+* tmRNA: 1
 
 
 # Expession level 
@@ -73,15 +70,23 @@ lane for a total of five L. ferriphilumT samples, three from continuous cultures
 from batch cultures with chalcopyrite. 
 
 ### Trimmomatic run
-As trimmed RNA read was given in this projevt. Only one of the experiments (ERR2036629) was trimmed by trimmomatic to save time. The results of the trim of this read is below compared to the pretrimminig of the verysame read given from start to see if the trimmomatic job seem to cut the reads in a proper way.
+As trimmed RNA read was given in this project. Only one of the experiments (ERR2036629) was trimmed by trimmomatic to save time. The results of the trim of this sample reads is below compared to the pretrimminig of the very same sample given from start to see if the trimmomatic job seem to cut the reads in a proper way. The follwing parameters were set: 
+
+* ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 _To define inputform_
+* LEADING:10 __
+* TRAILING:10 __
+* SLIDINGWINDOW:4:15 __
+* MINLEN:36 __
  
 * How many reads have been discarded after trimming?
 
-24 278 349 untrimmed reads where present from the raw data. Post trimming from the autours of the paper (källla) 21 793 091 reads where left. hence .... reads where excluded for experiment ERRR...29. my trimming did not remove quite as many reads. only ... of the reads was removed.  post trimming (pre trimmed). 23 753 107 trimmed by me. 
+24 278 349 untrimmed reads where present in the raw data. Post trimming from the autours of the paper (källla) 21 793 091 reads where left. Meaning 2 485 258 reads where excluded for experiment ERR2036629. The trimming made in my analysis did not remove quite as many reads. Only 525 242 of the reads was removed leaving 23 753 107. 
 
 * How can this affect your future analyses and results?
+
+Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equaly from the parts of the genome and can hence caused an untrue expression distribution in later steps.
+ 
 * How is the quality of your data after trimming?
-* What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 ### fastqc result
 Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article (to me raw data). We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
