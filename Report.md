@@ -62,6 +62,21 @@ By taking the contigs assembled by Canu and put it through the prokka pipeline t
 * tRNA: 48
 * tmRNA: 1
 
+# Synteny comparison
+### balstn
+the annotated genome is blasted to Leptospirillum ferriphilum YSK chromosome to make a synteny comparison between the two species. -outfmt  is set to 6 to get the output to be in pairwise alignment format and number of threds set to 4. 
+
+
+* How relevant is the output format that you choose?
+* How do the resulting hits vary when you change the minimum e-value?
+* How is the alignment score calculated?
+* How important is the number of threads when you blast against a database, or against a particular sequence?
+
+
+## ACT- Artemis comparison tool
+
+![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/act.png)
+
 
 # Expession level 
 The RNA rawdata was obtained by paired end illumina sequencing with the Illumina TruSeq Stranded total RNA kit as library. (KÄLLA, paper)
@@ -102,7 +117,7 @@ Basic Statistics
 Fig 2. untrimmed RNA sequences phred quality score 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/adapter_content.png)
-Fig 3. 
+Fig 3. untrimmed RNA sequences adaptor content
 
 ### fastqc, trimmed by trimmomatic
 
@@ -133,7 +148,7 @@ Fig 6. trimmed RNA sequences from S. christel et al phred quality score.
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/adapter_content.png)
 Fig 7. trimmed RNA sequences from S. christel et al adapter content
 
-From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
+From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads however i does not remove as much adapter content as the trimming steps made by S. christel et al. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
 
 * What is the structure of a FASTQ file?
 * How is the quality of the data stored in the FASTQ files? How are paired readsidentified?
@@ -143,9 +158,11 @@ From the three phred score quality measures of the ERR2036629 reads we can say t
 
 ## Mapping
 ### BWA
-With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. Each experiment RNA was fist indexed and then mapped with help of the reference genome and created each a new respective bam file. the bam files was zipped before exported from the local snowy directory to the local nodes due to the great size of the files. 
+With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. the reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being ziped and exported from snowys lokal directory to a local one.
 
-* What percentage of your reads map back to your contigs? Why do you think thatis?
+* What percentage of your reads map back to your contigs? Why do you think that is?
+
+
 * What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
 * What percentage of reads map to genes?
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
@@ -153,43 +170,30 @@ With BWA, using the genome assembled and annotated on the first part of the anal
 * Do you see big differences between replicates?
 
 ## read counts and visualisation
-From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressionparts was counted and label in accordance with the annotated genome gained from prokka.The input gff file gontaining the sequences was prior to the analysis manualy pruned of the longer nucleotide se With the typequnce at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file, and -s reverse due to our input data format origining from paied end illumna sequencing. ?????? 
+From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file, and -s reverse due to our input data format originating from paired end illumna sequencing. ?????? 
 
 Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
 
-* What is the distribution of the counts per gene? Are most genes expressed? Howmany counts would indicate that a gene is expressed?
-* In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+* What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 
 After the reads hade been counted and labeled the output of all the experiments where put into a dataframe including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
 dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
 
 * If your expression results differ from those in the published article, why could it be?
-* How do the different samples and replicates cluster together?
+
+article:  
+
+* How do the different samples and replicates cluster together? 
+
+
 * What effect and implications has the p-value selection in the expression results?
+
+
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?
+
 * What would you do to increase the statistical power of your expression analysis?
 
-## Synteny comparison
-### balstn
-
-makeblastdb -in $REFERENCE -dbtype nucl -out DB_with_ref
-
-
-blastn -db DB_with_ref \
--query $INPUT \
--outfmt 6 \
--out $OUTPUT/nblast_out.txt \
--num_threads 4 \
-
-* How relevant is the output format that you choose?
-* How do the resulting hits vary when you change the minimum e-value?
-* How is the alignment score calculated?
-* How important is the number of threads when you blast against a database, or against a particular sequence?
-
-
-## ACT- Artemis comparison tool
-
-![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/act.png)
 
