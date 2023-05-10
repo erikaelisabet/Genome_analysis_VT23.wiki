@@ -102,6 +102,8 @@ Sequences flagged as poor quality       0
 Sequence length 126
 %GC     56
 
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/per_base_quality.png)
+
 ### fastqc, trimmed by trimmomatic
 >>Basic Statistics      pass
 #Measure        Value
@@ -112,6 +114,8 @@ Total Sequences 23753107
 Sequences flagged as poor quality       0
 Sequence length 36-126
 %GC     56
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/Images/per_base_quality.png)
 
  
 ### fastqc, trimmed_raw
@@ -124,6 +128,13 @@ Sequences flagged as poor quality       0
 Sequence length 40-126
 %GC     56
 >>END_MODULE
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/per_base_quality.png)
+
+
+from the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads. 
+
+The matter of tradeoff must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
 
 * What is the structure of a FASTQ file?
 * How is the quality of the data stored in the FASTQ files? How are paired readsidentified?
