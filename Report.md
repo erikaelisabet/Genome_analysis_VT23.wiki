@@ -1,14 +1,14 @@
 # Novel genome assembly
-Leptospirillum ferriphilum is a mineral oxidizing prokaryote that can be used for biomining. It has a genomsize at approximatley ... and for this project the rawdata of the organism is longreads created by Pacbio. 
+Leptospirillum ferriphilum is a mineral oxidizing prokaryote that can be used for biomining. It has a genomsize at approximatley 2.6Mb and for this project the rawdata of the organism is longreads created by Pacbio. The analysis will be made as a replication study of the study published by S. Christel et al [Paper2 - Multi-omics reveal the lifestyle of the acidophilic, mineral-oxidizing model species Leptospirillum ferriphilumT](https://uppsala.instructure.com/courses/73896/files/4589123/download?wrap=1)
 
 ## Assembly
 The first step of reatching the goal of assemblying the prokyotes genom and investigating its expresionlevels is to assemble the longreads into contigs. This step was done with Canu.
 
-The script can be seen here *linkkkk* with canu parameters such as genomesize = 2.6m to match with the approximate size of the L.ferriphilum, -raw and -bacbio indicating we have raw reads gained from pacbio sequencing to work with.
+The script can be seen here [01_ass_DNA.sh](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/code/01_ass_DNA.sh) with canu parameters such as genomesize = 2.6m to match with the approximate size of the L.ferriphilum, -raw and -bacbio indicating we have raw reads gained from pacbio sequencing to work with.
 
 * How many contigs do you expect? How many do you obtain?
 
-One long contig, aka a unitig including all genome data where expected since the long read inputs should be able to cover repetative sequences for example that otherwise could make up for uncertainties on genome order and such. However, the Canu output withheld not only a big contig buttwo more smaller ones. One of there match the what the authors (KÄLLA ) thaught could belong to a putative phage. the third and smallest one might be the outcome of contaminants from within the reads, such as noice and errors from the sequencing step. 
+One long contig, aka a unitig including all genome data where expected since the long read inputs should be able to cover repetative sequences for example that otherwise could make up for uncertainties on genome order and such. However, the Canu output withheld not only a big contig buttwo more smaller ones. One of there match the what the authors of the paper thought could belong to a putative phage. the third and smallest one might be the outcome of contaminants from within the reads, such as noice and errors from the sequencing step. 
 
 
 | tigLen     | coverage |
@@ -17,35 +17,32 @@ One long contig, aka a unitig including all genome data where expected since the
 | 2565990  | 22.93  |
 | 20477 | 1.00   |
 
-https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/canu_out/LFerriphilum.contigs.layout.tigInfo
-
-
+tabel 1. Canu output, contig info, full tabel can be seen here: [LFerriphilum.contigs.layout.tigInfo](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/canu_out/LFerriphilum.contigs.layout.tigInfo)
 
 ## Assemble quality 
 
 After the assembly of the contigs longreads the quality of the the assembly was done both by Quast and mummerplot. 
 ### Quast 
-The assembly was done into one big (2 565 990) contig and multiple more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I set the the parameter --min-contig to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The full report with N50 values, GC content etc can be found HERE (report.pdf). 
+The assembly was done into one big (2 565 990) contig and two more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I did one evaluation on all three of my contigs, results here: [report.pdf](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/report.pdf). But did a secound quast run with the parameter --min-contig set to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The contig coverers 97.567% of the reference genome, which implies a good and close to complete assembly. The full report with N50 values, GC content etc can be found here [report.pdf (https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/out_again/report.pdf)
+
 
 ### Mummer
-By using mummer and mummerplot for visualisation a comparison of a reference alignment and the newly generated alignment is done (fig 1) to get yet another measure of the alignment quality. 
+By using mummer and mummerplot for visualization a comparison of a reference alignment and the newly generated alignment is done (fig 1) to get yet another measure of the alignment quality. 
 
 ![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/mumer_file.png)
 Fig 1, Mummerplot reference to novel assembly.  
 
-The figures straight lines show that the reference and the newly assembled genome is the same in those parts. they have a negative slope only due to one of the sequences are reversed in sequence order.   
+The figures straight lines show that the reference and the newly assembled genome is the same in those parts. They have a negative slope only due to one of the sequences are reversed in sequence order.   
 
-* What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+* How can they help you evaluate the quality of your assembly? Which measure is the best to Summarize the quality of the assembly. (N50, number of ORFs, completeness, total size, longest contig ...)
 
-The N50 score is the same length as the biggest contig, 2565990bp. Which is good since it is a measure of the shortest contig at 50% of the total assembly length, however this was quite expected since the assembly was anticipated to consist of one big contig. For the large contig there is 0.00 mismatches reported per 100bp which is good. with the smaller contigs not excluded 0.016 mismatches per 100bp where detected.  
+The N50 score is the same length as the biggest contig, 2565990bp. Which is good since it is a measure of the shortest contig at 50% of the total assembly length, however this was quite expected since the assembly was anticipated to consist of one big contig. For the large contig there is 0.00 mismatches reported per 100bp which is good. With the smaller contigs not excluded 0.016 mismatches per 100bp where detected.  
 
 * How does your assembly compare with the reference assembly? What can have caused the differences?
 
-The reference length is about the same length as the big contig along with the second biggest one, however the smaller one at about 500 is probably not part of the genome, but noise. although the reference length similarly when included is inicating that it might acctualy be part of the Leptospirillum ferriphilum genome. However the difference in length could also come from structural variations beteen our assembly and the reference. Our bacteria might lack some parts of the genome, for example through delitarious events, that our reference still withhold. also to bare in mind we dont know much about the quality of the reference genome and it might have been assembled in a very different way than ours. The "true" genome sequence is not necessarily the reference genome.  
+The reference length is about the same length as the big contig along with the second biggest one, however the smaller one at about 500 is probably not part of the genome, but noise. although the reference length similarly when included is inicating that it might acctualy be part of the Leptospirillum ferriphilum genome. However the difference in length could also come from structural variations beteen our assembly and the reference. Our bacteria might lack some parts of the genome, for example through delitarious events, that our reference still withhold. also to bare in mind we don't know much about the quality of the reference genome and it might have been assembled in a very different way than ours. The "true" genome sequence is not necessarily the reference genome.  
 
-The GC content of the reference (54.14%) and our assembly (54.10%) is also very similar indicating a reasonable assembly. 
-
-* Why do you think your assembly is better/worse than the public one?
+The GC content of the reference (54.14%) and our assembly (54.10%) is also very similar indicating a trustworty assembly. 
 
 
 ## Annotation
