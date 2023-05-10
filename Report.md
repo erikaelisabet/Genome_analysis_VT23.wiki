@@ -100,7 +100,7 @@ Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimm
 
 ### fastqc, untrimmed
 
-The full report can be shown here [fastqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/fastqc_report.html)
+The full report can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/multiqc_report.html)
 
 Basic Statistics 
 * Total Sequences 24278349
@@ -116,7 +116,7 @@ Fig 3. untrimmed RNA sequences adaptor content
 
 ### fastqc, trimmed by trimmomatic
 
-The full report can be shown here [fastqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/trimmed_ERR2036629_1P_fastqc/fastqc_report.html)
+The full report can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/multiqc_report.html)
 
 Basic Statistics  
 * Total Sequences 23753107
@@ -131,8 +131,7 @@ Fig 4. trimmed RNA sequences from this analysis phred quality score
 Fig 5. trimmed RNA sequences from this analysis adapter content
 
 ### fastqc, trimmed_raw
-The full report can be shown here  [fastqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/fastqc_report.html)
-
+The full report can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/multiqc_report.html)
 Basic Statistics 
 * Total Sequences 21793091
 * Sequences flagged as poor quality       0
@@ -154,6 +153,8 @@ From the three phred score quality measures of the ERR2036629 reads we can say t
 With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. the reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being zipped and exported from snowys local directory to a local one.
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
+By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping)
+For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in good quality to be recognized.  similar percentage of mapped sequences can be seen for all samples 
 
 * What percentage of reads map to genes?
 
@@ -162,7 +163,6 @@ With BWA, using the genome assembled and annotated on the first part of the anal
 * What do you interpret from your read coverage differences across the genome?
 All genes are not expressed equally which is exactly what we want to investigate later on, the differential expression of the different cultures. 
 
-* Do you see big differences between replicates?
 
 ## read counts and visualisation
 From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file, and -s reverse due to our input data format originating from paired end illumna sequencing. ?????? 
