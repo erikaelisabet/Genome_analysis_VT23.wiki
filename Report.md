@@ -88,11 +88,11 @@ from batch cultures with chalcopyrite.
 ### Trimmomatic run
 As trimmed RNA read was given in this project. Only one of the experiments (ERR2036629) was trimmed by trimmomatic to save time. The results of the trim of this sample reads is below compared to the pretrimminig of the very same sample given from start to see if the trimmomatic job seem to cut the reads in a proper way. The follwing parameters were set: 
 
-* ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 _To define inputform_
-* LEADING:10 __
-* TRAILING:10 __
-* SLIDINGWINDOW:4:15 __
-* MINLEN:36 __
+* ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 _To define input form, so that it is clear what adapter to remove_
+* LEADING:10     _if the start of the reads are below threshold 10 the bases are removed from the reads_
+* TRAILING:10    _if the end of the reads are below threshold 10 the bases are removed from the reads_
+* SLIDINGWINDOW:4:15    _if bases inside a widow of size 4:15 drops on average to below a threshold they are cut out_
+* MINLEN:36    _If a read falls below length 36 it is dropped_
  
 * How many reads have been discarded after trimming?
 
@@ -102,7 +102,6 @@ As trimmed RNA read was given in this project. Only one of the experiments (ERR2
 
 Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equaly from the parts of the genome and can hence caused an untrue expression distribution in later steps.
  
-* How is the quality of your data after trimming?
 
 ### fastqc result
 Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article (to me raw data). We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
