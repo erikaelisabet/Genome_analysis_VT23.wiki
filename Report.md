@@ -31,6 +31,8 @@ The assembly was done into one big (2 565 990) contig and multiple more smaller 
 By using mummer and mummerplot for visualisation a comparison of a reference alignment and the newly generated alignment is done (fig 1) to get yet another measure of the alignment quality. 
 
 ![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/mumer_file.png)
+Fig 1, Mummerplot reference to novel assembly.  
+
 The figures straight lines show that the reference and the newly assembled genome is the same in those parts. they have a negative slope only due to one of the sequences are reversed in sequence order.   
 
 * What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
