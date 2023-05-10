@@ -47,7 +47,7 @@ The GC content of the reference (54.14%) and our assembly (54.10%) is also very 
 
 ## Annotation
 ### Prokka
-By taking the contigs assembled by Canu and put it through the prokka pipeline the target genome was annotated. Parametrs such as --genus Leptospirillum --species ferriphilum --strain DSM_14647 --gram neg and --usegenus was set and both structural and functional annotations were set based on predictions and identification of encoding elements throughout the genome. The following list sums up the annotation of the genome.  
+By taking the contigs assembled by Canu and put it through the prokka pipeline the target genome was annotated. Parametrs such as --genus Leptospirillum --species ferriphilum --strain DSM_14647 --gram neg and --usegenus was set and both structural and functional annotations were set based on predictions and identification of encoding elements throughout the genome. The following list sums up the annotation of the genome, the assembly of all three contigs where used in this step.  
 
 * organism: Leptospirillum ferriphilum DSM_14647
 * contigs: 3
@@ -60,15 +60,8 @@ By taking the contigs assembled by Canu and put it through the prokka pipeline t
 * tmRNA: 1
 
 # Synteny comparison
-### balstn
+### Balstn
 The annotated genome is blasted to Leptospirillum ferriphilum YSK chromosome to make a synteny comparison between the two species. -outfmt  is set to 6 to get the output to be in pairwise alignment format and number of threads set to 4. 
-
-* How do the resulting hits vary when you change the minimum e-value?
-
-* How is the alignment score calculated?
-
-* How important is the number of threads when you blast against a database, or against a particular sequence?
-
 
 ## ACT- Artemis comparison tool
 
@@ -78,10 +71,9 @@ Fig 2. Viualisation of synteny comparison to Leptospirillum ferriphilum YSK chro
 Figure 2 show what the synteny are very conserved between the different strains of bacteria. It is reversed due to the comparison is made between sequences of different direction of the genome, the whole genome is hence not inverted. However, part of the genome seem to have shifted position (see left part of figure 2) this could probably be due to it is not set an origin. 
 
 
-
 # Expession level 
 The RNA rawdata was obtained by paired end illumina sequencing with the Illumina TruSeq Stranded total RNA kit as library. (KÄLLA, paper)
- Library preparation was performed with the Illumina TruSeq Stranded total RNA kit. Paired-end sequencing was performed on one HiSeq2500
+Library preparation was performed with the Illumina TruSeq Stranded total RNA kit. Paired-end sequencing was performed on one HiSeq2500
 lane for a total of five L. ferriphilumT samples, three from continuous cultures and two successful extracts
 from batch cultures with chalcopyrite. 
 
@@ -156,22 +148,20 @@ Fig 7. trimmed RNA sequences from S. christel et al adapter content
 
 From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads however i does not remove as much adapter content as the trimming steps made by S. christel et al. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
 
-* What is the structure of a FASTQ file?
-* How is the quality of the data stored in the FASTQ files? How are paired readsidentified?
-* How is the quality of your data?
-* What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
-
 
 ## Mapping
 ### BWA
-With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. the reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being ziped and exported from snowys lokal directory to a local one.
+With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. the reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being zipped and exported from snowys local directory to a local one.
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
 
 * What percentage of reads map to genes?
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+
 * What do you interpret from your read coverage differences across the genome?
+All genes are not expressed equally which is exactly what we want to investigate later on, the differential expression of the different cultures. 
+
 * Do you see big differences between replicates?
 
 ## read counts and visualisation
