@@ -189,6 +189,33 @@ dependence as well as look at possible differential expressions of the samples t
 
 
 ### Expression results: 
+A list of genes ordered by padj score can be found here, [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_padj.csv)
+
+the top 20 genes with the biggest differential expressions between the two cultures are shown in the heatmap below.  
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
+fig X. heatmap of the 20 genes with most differentiating expressions. 
+
+The twenty most differentially expressed proteins between the culture are the following: 
+1. * Adenylylsulfate reductase subunit alpha
+1. * hypothetical protein 
+1. * hypothetical protein
+1. * Cbb3-type cytochrome c oxidase subunit CcoN1
+1. * Cation efflux system protein CusA
+1. * Sulfite reductase [ferredoxin]
+1. * Flagellin
+1. * hypothetical protein
+1. * Cobalt-zinc-cadmium resistance protein CzcA
+1. * hypothetical protein
+1. * Cation efflux system protein CusB
+1. * hypothetical protein
+1. * Flagellar biosynthesis protein FlhF
+1. * Cobalt-zinc-cadmium resistance protein CzcC
+1. * B-type flagellar hook-associated protein 2
+1. * hypothetical protein
+1. * Trans-aconitate 2-methyltransferase
+1. * hypothetical protein
+1. * hypothetical protein
+
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/res_MA.png)
 Fig X. res_ MA plot
 
