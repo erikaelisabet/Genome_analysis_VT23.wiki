@@ -189,9 +189,12 @@ dependence as well as look at possible differential expressions of the samples t
 
 
 ### Expression results: 
-A list of genes ordered by padj score can be found here, [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_padj.csv)
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
+Fig X. PCA plot
 
-the top 20 genes with the biggest differential expressions between the two cultures are shown in the heatmap below.  
+From this PCA plot we can se that the samples from different cultures have a PC1 87% variance in differential expression, implying there is infact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite.  
+
+The top 20 genes with the biggest differential expressions between the two cultures are shown in the heatmap below.  
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
 fig X. heatmap of the 20 genes with most differentiating expressions. 
 
@@ -216,27 +219,35 @@ Trans-aconitate 2-methyltransferase
 hypothetical protein
 hypothetical protein
 
+
+Tabel 3 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
+[Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
+and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_padj.csv) 
+
 | Gene ID   | Protein                                      | Category     |
 |-----------|----------------------------------------------|--------------|
 | LFT_02302 | Adenylylsulfate reductase subunit alpha      |              |
 | LFT_01752 | hypothetical protein                         | -            |
 | LFT_01790 | hypothetical protein                         | -            |
 | LFT_01325 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Cytochrome c |
-| LFT_01793 | Cation efflux system protein CusA            |              |
+| LFT_01793 | Cation efflux system protein CusA            | Copper/silver resistance |
 | LFT_01240 | Sulfite reductase [ferredoxin]               |              |
 | LFT_00333 | Flagellin                                    | Motility     |
 | LFT_01755 | hypothetical protein                         | -            |
-| LFT_00644 | Cobalt-zinc-cadmium resistance protein CzcA  |              |
+| LFT_00644 | Cobalt-zinc-cadmium resistance protein CzcA  |Cadmium/cobalt/zinc resistance|
 | LFT_01795 | hypothetical protein                         | -            |
-| LFT_01791 | Cation efflux system protein CusB            |              |
+| LFT_01791 | Cation efflux system protein CusB            | Copper/silver resistance |
 | LFT_01796 | hypothetical protein                         | -            |
 | LFT_02525 | Flagellar biosynthesis protein FlhF          | Motility     |
-| LFT_00642 | Cobalt-zinc-cadmium resistance protein CzcC  |              |
+| LFT_00642 | Cobalt-zinc-cadmium resistance protein CzcC  | Cadmium/cobalt/zinc resistance|
 | LFT_00334 | B-type flagellar hook-associated protein 2   | Motility     |
 | LFT_01794 | hypothetical protein                         | -            |
 | LFT_00338 | Trans-aconitate 2-methyltransferase          |              |
 | LFT_00339 | hypothetical protein                         | -            |
 | LFT_02533 | hypothetical protein                         | -            |
+Table 3. The 20 genes with most differential expressions in the two cultures. 
+
+Just like in S. Christel et als article I found many mobility, Copper/silver resistance and Cadmium/cobalt/zinc resistant genes among the ones that vary in expression the most between the two cultures. 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/res_MA.png)
 Fig X. res_ MA plot
@@ -244,23 +255,14 @@ Fig X. res_ MA plot
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/reslfc_MA.png)
 Fig X reslfc MA plot
 
-![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
-Fig X. PCA plot
-
-From this PCA plot we can se that the samples from different cultures have a PC1 87% variance in differential expression. 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/gene_01752.png)
 Fig X. gene 01752, the the gene with most significant difference in expression 
 
 * If your expression results differ from those in the published article, why could it be?
 
-article:  
-Energy conservation: 
-Carbon dioxide fixation.
-Nitrogen fixation.
 
-
-* How do the different samples and replicates cluster together? 
+* How do the different samples and replicates cluster together? PCA
 
 
 * What effect and implications has the p-value selection in the expression results?
