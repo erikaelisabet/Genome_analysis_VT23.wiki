@@ -198,6 +198,8 @@ Fig X reslfc MA plot
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
 Fig X. PCA plot
 
+From this PCA plot we can se that the samples from different cultures have a PC1 87% variance in differential expression. 
+
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/gene_01752.png)
 Fig X. gene 01752, the the gene with most significant difference in expression 
 
