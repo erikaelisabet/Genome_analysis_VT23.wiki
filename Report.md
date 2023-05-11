@@ -158,10 +158,10 @@ By running samtools flagsat i can get a number on the number of reads that map b
 For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
 * What percentage of reads map to genes? 
-#(look at end of HTseq output )
+# (look at end of HTseq output )
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
-??? 
+this might be RNA from parts of the genome that is not previously annotated. Genes that has not yet been found or such. 
 
 * What do you interpret from your read coverage differences across the genome?
 All genes are not expressed equally which is exactly what we want to investigate later on, the differential expression of the different cultures. 
@@ -172,25 +172,23 @@ From the mapped bam files obtaiend from he BWA tool the reads was counted with H
 
 Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
 
-
 | | continues    | chalcopyrite  |
 | -----------| ----------- | ----------- |
-| reads mapped to no feature  | 2322866, 2382059, 2468977| 1936980, 2330820 |
-| ambigious reads, mapped to several features and hence not included | 199337, 124417, 165666 | 1429242, 1343827 |
+| reads mapped to no feature  | 2 322 866, 2 382 059, 2 468 977| 1 936 980, 2 330 820 |
+| ambigious reads, mapped to several features and hence not included | 199 337, 124 417, 165 666 | 1 429 242, 1 343 827 |
 
+Tabel 2. Part of staistics from HTseq output, no feature reads and ambigious reads. 
 
-2330820
-__ambiguous     1343827
+From the output of HTseq we can see that there is not a huge different on reads that does not map to any features. However there is more ambgious reads from the chalcopyrite samples implying that there might be lower cuality reads from there and/or contaminations. 
+
 
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
-
 
 After the reads hade been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
 dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
 
 
-###
-Expression results: 
+### Expression results: 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/res_MA.png)
 Fig X. res_ MA plot
 
@@ -206,13 +204,15 @@ Fig X. gene 01752, the the gene with most significant difference in expression
 * If your expression results differ from those in the published article, why could it be?
 
 article:  
+Energy conservation: 
+Carbon dioxide fixation.
+Nitrogen fixation.
 
 
 * How do the different samples and replicates cluster together? 
 
 
 * What effect and implications has the p-value selection in the expression results?
-
 
 
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
