@@ -172,6 +172,16 @@ From the mapped bam files obtaiend from he BWA tool the reads was counted with H
 
 Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
 
+
+| | continues    | chalcopyrite  |
+| -----------| ----------- | ----------- |
+| reads mapped to no feature  | 2322866, 2382059, 2468977| 1936980, 2330820 |
+| ambigious reads, mapped to several features and hence not included | 199337, 124417, 165666 | 1429242, 1343827 |
+
+
+2330820
+__ambiguous     1343827
+
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 
