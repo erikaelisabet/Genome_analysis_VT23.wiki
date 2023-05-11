@@ -196,25 +196,47 @@ the top 20 genes with the biggest differential expressions between the two cultu
 fig X. heatmap of the 20 genes with most differentiating expressions. 
 
 The twenty most differentially expressed proteins between the culture are the following: 
-1. * Adenylylsulfate reductase subunit alpha
-1. * hypothetical protein 
-1. * hypothetical protein
-1. * Cbb3-type cytochrome c oxidase subunit CcoN1
-1. * Cation efflux system protein CusA
-1. * Sulfite reductase [ferredoxin]
-1. * Flagellin
-1. * hypothetical protein
-1. * Cobalt-zinc-cadmium resistance protein CzcA
-1. * hypothetical protein
-1. * Cation efflux system protein CusB
-1. * hypothetical protein
-1. * Flagellar biosynthesis protein FlhF
-1. * Cobalt-zinc-cadmium resistance protein CzcC
-1. * B-type flagellar hook-associated protein 2
-1. * hypothetical protein
-1. * Trans-aconitate 2-methyltransferase
-1. * hypothetical protein
-1. * hypothetical protein
+Adenylylsulfate reductase subunit alpha
+hypothetical protein 
+hypothetical protein
+Cbb3-type cytochrome c oxidase subunit CcoN1
+Cation efflux system protein CusA
+Sulfite reductase [ferredoxin]
+Flagellin
+hypothetical protein
+Cobalt-zinc-cadmium resistance protein CzcA
+hypothetical protein
+Cation efflux system protein CusB
+hypothetical protein
+Flagellar biosynthesis protein FlhF
+Cobalt-zinc-cadmium resistance protein CzcC
+B-type flagellar hook-associated protein 2
+hypothetical protein
+Trans-aconitate 2-methyltransferase
+hypothetical protein
+hypothetical protein
+
+| Gene ID   | Protein                                      | Category     |
+|-----------|----------------------------------------------|--------------|
+| LFT_02302 | Adenylylsulfate reductase subunit alpha      |              |
+| LFT_01752 | hypothetical protein                         | -            |
+| LFT_01790 | hypothetical protein                         | -            |
+| LFT_01325 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Cytochrome c |
+| LFT_01793 | Cation efflux system protein CusA            |              |
+| LFT_01240 | Sulfite reductase [ferredoxin]               |              |
+| LFT_00333 | Flagellin                                    | Motility     |
+| LFT_01755 | hypothetical protein                         | -            |
+| LFT_00644 | Cobalt-zinc-cadmium resistance protein CzcA  |              |
+| LFT_01795 | hypothetical protein                         | -            |
+| LFT_01791 | Cation efflux system protein CusB            |              |
+| LFT_01796 | hypothetical protein                         | -            |
+| LFT_02525 | Flagellar biosynthesis protein FlhF          | Motility     |
+| LFT_00642 | Cobalt-zinc-cadmium resistance protein CzcC  |              |
+| LFT_00334 | B-type flagellar hook-associated protein 2   | Motility     |
+| LFT_01794 | hypothetical protein                         | -            |
+| LFT_00338 | Trans-aconitate 2-methyltransferase          |              |
+| LFT_00339 | hypothetical protein                         | -            |
+| LFT_02533 | hypothetical protein                         | -            |
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/res_MA.png)
 Fig X. res_ MA plot
