@@ -161,6 +161,7 @@ For sample ERR2036629, 99.53% of the reads map back to the contig wich is close 
 #(look at end of HTseq output )
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+??? 
 
 * What do you interpret from your read coverage differences across the genome?
 All genes are not expressed equally which is exactly what we want to investigate later on, the differential expression of the different cultures. 
@@ -174,17 +175,34 @@ Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 
-After the reads hade been counted and labeled the output of all the experiments where put into a dataframe including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
+After the reads hade been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
 dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
+
+
+###
+Expression results: 
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/res_MA.png)
+Fig X. res_ MA plot
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/reslfc_MA.png)
+Fig X reslfc MA plot
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
+Fig X. PCA plot
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/gene_01752.png)
+Fig X. gene 01752, the the gene with most significant difference in expression 
 
 * If your expression results differ from those in the published article, why could it be?
 
 article:  
 
+
 * How do the different samples and replicates cluster together? 
 
 
 * What effect and implications has the p-value selection in the expression results?
+
 
 
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
