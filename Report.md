@@ -255,7 +255,7 @@ A low p-value tells us that the differences in expression is so palpable that th
 
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 The q-value also accounts fo False Discovery Rate(FDR). [q-value](https://www.statisticshowto.com/q-value/ ) 
-
+The padj- score is the one to look at in our case due to this score accounts for falsely significant genes being found due to the large number of testing that is done. 
 
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
