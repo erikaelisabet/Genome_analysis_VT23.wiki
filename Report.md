@@ -23,9 +23,7 @@ tabel 1. Canu output, contig info, full tabel can be seen here: [LFerriphilum.co
 
 After the assembly of the contigs longreads the quality of the the assembly was done both by Quast and mummerplot. 
 ### Quast 
-The assembly was done into one big (2 565 990) contig and two more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I did one evaluation on all three of my contigs, results here: [report.pdf](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/report.pdf). But did a secound quast run with the parameter --min-contig set to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The contig coverers 97.567% of the reference genome, which implies a good and close to complete assembly. The full report with N50 values, GC content etc can be found here 
-
-[report.pdf (https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/out_again/report.pdf) .
+The assembly was done into one big (2 565 990) contig and two more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I did one evaluation on all three of my contigs, results here: [report.pdf](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/report.pdf). But did a secound quast run with the parameter --min-contig set to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The contig coverers 97.567% of the reference genome, which implies a good and close to complete assembly. The full report with N50 values, GC content etc can be found here [report.pdf] (https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/out_again/report.pdf) .
 
 
 ### Mummer
