@@ -154,6 +154,7 @@ From the three phred score quality measures of the ERR2036629 reads we can say t
 With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. the reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being zipped and exported from snowys local directory to a local one.
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
+
 By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping)
 For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in sufficiently good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in the best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
