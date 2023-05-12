@@ -95,8 +95,8 @@ As trimmed RNA read was given in this project. Only one of the experiments (ERR2
 Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equally from the parts of the genome and can hence caused an untrue expression distribution in later steps.
 
 ### Fastqc result
-Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article (to me raw data). We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
-
+Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article. We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
+High consistency of a sequenced base is indicated by greater values of Phred.
 
 ### Fastqc, untrimmed
 
@@ -146,7 +146,7 @@ Fig 6. trimmed RNA sequences from S. christel et al of sample ERR2036629 phred q
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/ERR2036629_P1.trim_fastqc/Images/adapter_content.png)
 Fig 7. trimmed RNA sequences from S. christel et al of sample ERR2036629 adapter content
 
-From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads however i does not remove as much adapter content as the trimming steps made by S. christel et al. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
+From the three phred score quality measures of the ERR2036629 reads we can say that the trimming made by S. Christel et al resulted in the highest quality reads. A high phred score means high consistency of a sequenced base and is hanece a good indication on the quality of the reads. My own trimming also gave reads with a significant increase in quality compared to the untrimmed reads however i does not remove as much adapter content as the trimming steps made by S. christel et al. Tradeoffs must be considered when putting the settings for the trimming. A too high quality read threshold leads to more sequences being excluded and faulty assumptions on the expression levels can be made due to the previous trimming steps.  
 
 
 ## Mapping
@@ -155,20 +155,40 @@ With BWA, using the genome assembled and annotated on the first part of the anal
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
 By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping)
-For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
+For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in sufficiently good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in the best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
 * What percentage of reads map to genes? 
 
-# (look at end of HTseq output )
+In tabel X below the number of reads in total as well as the number of reads mapped to genes of the different samples are presented. 
+Even-though fastQC already trimmed the sequences of bad quality reads HTseq also has a quality check built in set as default to a- 10 to remove reads with lower quality than 10. these sequences are removed from the calculations of reads mapped to genes to calculate the percentage of genes mapped to reads drawn from only the reads with a properly good quality. 
+
+
+|                                          | sample 29   | sample 30   | sample 31    | sample 32    | sample 33   |
+|------------------------------------------|-------------|-------------|--------------|--------------|-------------|
+| __no_feature                             |     2322866 |     2382059 |      1936980 |      2330820 |     2468977 |
+| __ambiguous                              |      199337 |      124417 |      1429242 | 1343827      |      165666 |
+| __too_low_aQual                          |    18177833 |    18728383 |       652106 | 732140       |    18799114 |
+| __not_aligned                            |       93695 |       90541 |      4621774 | 4360622      |       53140 |
+| tot sequences (fastqc)                   |    21793091 |    21987020 |     15822040 |     16166487 |    22349216 |
+| tot sequences (too low quality excluded) |     3615258 |     3258637 |     15169934 |     15434347 |     3550102 |
+| reads counted to genes                   |     1198697 |      786037 |      8611180 |      8742905 |     1027985 |
+| **% reads to genes                         | 33,15661012 | 24,12164963 |  56,76478223 |  56,64577193 | 28,95649195 ** |
+| Culture                                  | Continues   | Continues   | Chalcopyrite | Chalcopyrite | Continues   |
+
+Tabel X. tabel of number of reads mapped to genes. 
+
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
 this might be RNA from parts of the genome that is not previously annotated. Genes that has not yet been found or such. 
 
+There is a lot of reads that does not map to genes in all samples and especially for the samples grown in a continuous culture. The RNA sequenced, map with a much higher percent to the contig but not to the genes. This might be due to some of the sequences belonging to tRNA and rRNA sequences. We only map and count the reads that map to protein coding regions. 
+
 * What do you interpret from your read coverage differences across the genome?
-All genes are not expressed equally which is exactly what we want to investigate later on, the differential expression of the different cultures. 
+
+All genes are not expressed equally which is exactly what we want to investigate later on, the differential expression of the different cultures. Some mechanisms are essential to be expressed at all times while others might only be expressed at specific times or under special circumstances. 
 
 
-## read counts and visualisation
+## Read counts and visualisation
 From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file, and -s reverse due to our input data format originating from paired end illumna sequencing. ?????? 
 
 Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
@@ -198,28 +218,6 @@ From this PCA plot we can se that the samples from different cultures have a PC1
 The top 20 genes with the biggest differential expressions between the two cultures are shown in the heatmap below.  
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
 fig X. heatmap of the 20 genes with most differentiating expressions. 
-
-The twenty most differentially expressed proteins between the culture are the following: 
-Adenylylsulfate reductase subunit alpha
-hypothetical protein 
-hypothetical protein
-Cbb3-type cytochrome c oxidase subunit CcoN1
-Cation efflux system protein CusA
-Sulfite reductase [ferredoxin]
-Flagellin
-hypothetical protein
-Cobalt-zinc-cadmium resistance protein CzcA
-hypothetical protein
-Cation efflux system protein CusB
-hypothetical protein
-Flagellar biosynthesis protein FlhF
-Cobalt-zinc-cadmium resistance protein CzcC
-B-type flagellar hook-associated protein 2
-hypothetical protein
-Trans-aconitate 2-methyltransferase
-hypothetical protein
-hypothetical protein
-
 
 Tabel 3 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
