@@ -202,9 +202,10 @@ dependence as well as look at possible differential expressions of the samples t
 
 ### Expression results: 
  
-The top 20 most significan genes (padj value) are shown in the heatmap below.  
+The top 20 most significan genes are shown in the heatmap below.  
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
-fig X. heatmap of the 20 genes with most differentiating expressions. 
+
+Fig 8. heatmap of the 20 genes with most differentiating expressions. 
 
 Tabel 3 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
