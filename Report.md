@@ -267,7 +267,7 @@ Just like in S. Christel et als article I found many mobility, Copper/silver res
 
 Fig X. PCA plot of the samples differential expressions. 
 
-From this PCA plot we can se that the samples from different cultures can be separated by the PC2, which intact explains 87% of the difference between them. The clustering implies there is intact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
+From this PCA plot we can se that the samples from different cultures can be separated by the PC1, which in fact explains 87% of the difference between them. The clustering implies there is in fact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
 
 
 * What effect and implications has the p-value selection in the expression results?
