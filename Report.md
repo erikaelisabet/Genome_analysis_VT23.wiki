@@ -94,11 +94,11 @@ As trimmed RNA read was given in this project. Only one of the experiments (ERR2
 
 Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equally from the parts of the genome and can hence caused an untrue expression distribution in later steps.
 
-### fastqc result
+### Fastqc result
 Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article (to me raw data). We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
 
 
-### fastqc, untrimmed
+### Fastqc, untrimmed
 
 The full report of all samples can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/multiqc_report.html)
 
@@ -114,7 +114,7 @@ Fig 2. untrimmed RNA sequences of sample ERR2036629 phred quality score
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_untrimmed/ERR2036629_1_fastqc/Images/adapter_content.png)
 Fig 3. untrimmed RNA sequences of sample ERR2036629 adaptor content
 
-### fastqc, trimmed in analysis
+### Fastqc, trimmed in analysis
 
 The full report of all samples can be shown here [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_results_trimmed_by_me/multiqc_report.html)
 
@@ -158,6 +158,7 @@ By running samtools flagsat i can get a number on the number of reads that map b
 For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
 * What percentage of reads map to genes? 
+
 # (look at end of HTseq output )
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
