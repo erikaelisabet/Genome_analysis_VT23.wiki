@@ -193,28 +193,16 @@ From the mapped bam files obtaiend from he BWA tool the reads was counted with H
 
 Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
 
-| | continues    | chalcopyrite  |
-| -----------| ----------- | ----------- |
-| reads mapped to no feature  | 2 322 866, 2 382 059, 2 468 977| 1 936 980, 2 330 820 |
-| ambigious reads, mapped to several features and hence not included | 199 337, 124 417, 165 666 | 1 429 242, 1 343 827 |
-
-Tabel 2. Part of staistics from HTseq output, no feature reads and ambigious reads. 
-
-From the output of HTseq we can see that there is not a huge different on reads that does not map to any features. However there is more ambgious reads from the chalcopyrite samples implying that there might be lower cuality reads from there and/or contaminations. 
-
-
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
-After the reads hade been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
+
+
+After the reads had been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
 dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
 
 
 ### Expression results: 
-![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
-Fig X. PCA plot
-
-From this PCA plot we can se that the samples from different cultures have a PC1 87% variance in differential expression, implying there is infact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite.  
-
+ 
 The top 20 genes with the biggest differential expressions between the two cultures are shown in the heatmap below.  
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
 fig X. heatmap of the 20 genes with most differentiating expressions. 
@@ -225,12 +213,12 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 
 | Gene ID   | Protein                                      | Category     |
 |-----------|----------------------------------------------|--------------|
-| LFT_02302 | Adenylylsulfate reductase subunit alpha      |              |
+| LFT_02302 | Adenylylsulfate reductase subunit alpha      |   sulfate reduction           |
 | LFT_01752 | hypothetical protein                         | -            |
 | LFT_01790 | hypothetical protein                         | -            |
 | LFT_01325 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Cytochrome c |
 | LFT_01793 | Cation efflux system protein CusA            | Copper/silver resistance |
-| LFT_01240 | Sulfite reductase [ferredoxin]               |              |
+| LFT_01240 | Sulfite reductase [ferredoxin]               |    sulfate reduction           |
 | LFT_00333 | Flagellin                                    | Motility     |
 | LFT_01755 | hypothetical protein                         | -            |
 | LFT_00644 | Cobalt-zinc-cadmium resistance protein CzcA  |Cadmium/cobalt/zinc resistance|
@@ -241,15 +229,40 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 | LFT_00642 | Cobalt-zinc-cadmium resistance protein CzcC  | Cadmium/cobalt/zinc resistance|
 | LFT_00334 | B-type flagellar hook-associated protein 2   | Motility     |
 | LFT_01794 | hypothetical protein                         | -            |
-| LFT_00338 | Trans-aconitate 2-methyltransferase          |              |
+| LFT_00338 | Trans-aconitate 2-methyltransferase          |  na           |
 | LFT_00339 | hypothetical protein                         | -            |
 | LFT_02533 | hypothetical protein                         | -            |
 Table 3. The 20 genes with most differential expressions in the two cultures. 
 
-Just like in S. Christel et als article I found many mobility, Copper/silver resistance and Cadmium/cobalt/zinc resistant genes among the ones that vary in expression the most between the two cultures. 
+* If your expression results differ from those in the published article, why could it be?
 
-![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/res_MA.png)
-Fig X. res_ MA plot
+Just like in S. Christel et als article I found many mobility, Copper/silver resistance and Cadmium/cobalt/zinc resistant genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in hevy metal condition for the bacteria growing in chalcopyrite rich environment. 
+
+
+* How do the different samples and replicates cluster together? PCA
+
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
+
+Fig X. PCA plot of the samples differential expressions. 
+
+From this PCA plot we can se that the samples from different ** cultures have a PC1 87% variance in differential expression** . The clustering implies there is infact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
+
+
+* What effect and implications has the p-value selection in the expression results?
+
+A low p-value tells us that the differences in expression is so palpable that there is no chance that the trend shown is there at random. A trend with a high p-value would not provide a trust worth implication and should hence be disregarded. For my analysis I made sure all top genes showing the highest differential expression had a sufficiently high p-value. None of them lower than 5e-30. 
+
+
+* What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+The q-value also accounts fo False Discovery Rate(FDR). [q-value](https://www.statisticshowto.com/q-value/ ) 
+
+
+* Do you need a normalization step? What would you normalize against? Does DESeq do it?
+
+* What would you do to increase the statistical power of your expression analysis?
+
+
+
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/reslfc_MA.png)
 Fig X reslfc MA plot
@@ -258,19 +271,5 @@ Fig X reslfc MA plot
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/gene_01752.png)
 Fig X. gene 01752, the the gene with most significant difference in expression 
 
-* If your expression results differ from those in the published article, why could it be?
-
-
-* How do the different samples and replicates cluster together? PCA
-
-
-* What effect and implications has the p-value selection in the expression results?
-
-
-* What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
-
-* Do you need a normalization step? What would you normalize against? Does DESeq do it?
-
-* What would you do to increase the statistical power of your expression analysis?
 
 
