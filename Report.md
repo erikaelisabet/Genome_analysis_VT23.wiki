@@ -23,7 +23,7 @@ tabel 1. Canu output, contig info, full tabel can be seen here: [LFerriphilum.co
 
 After the assembly of the contigs longreads the quality of the the assembly was done both by Quast and mummerplot. 
 ### Quast 
-The assembly was done into one big (2 565 990) contig and two more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I did one evaluation on all three of my contigs, results here: [report.pdf](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/report.pdf). But did a secound quast run with the parameter --min-contig set to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The contig coverers 97.567% of the reference genome, which implies a good and close to complete assembly. The full report with N50 values, GC content etc can be found here [report.pdf] (https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/out_again/report.pdf) .
+The assembly was done into one big (2 565 990) contig and two more smaller ones, assumed to be noise. This is a indication of a reasonable assembly since the contig length is quite similar to what is expected for a bacteria of this sort. I did one evaluation on all three of my contigs, results here: [report.pdf](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/report.pdf). But did a secound quast run with the parameter --min-contig set to exclude contigs smaller than 50000 to only evaluate my big, non-noise, contig. The contig coverers 97.567% of the reference genome, which implies a good and close to complete assembly. The full report with N50 values, GC content etc can be found here [report.pdf](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/quast_out/out_again/report.pdf) .
 
 
 ### Mummer
@@ -72,7 +72,7 @@ Figure 2 show what the synteny are very conserved between the different strains 
 
 
 # Expession level 
-The RNA rawdata was obtained by paired end illumina sequencing with the Illumina TruSeq Stranded total RNA kit as library. (KÄLLA, paper)
+The RNA rawdata was obtained by paired end illumina sequencing with the Illumina TruSeq Stranded total RNA kit as library. [Paper2 - Multi-omics reveal the lifestyle of the acidophilic, mineral-oxidizing model species Leptospirillum ferriphilumT](https://uppsala.instructure.com/courses/73896/files/4589123/download?wrap=1)
 Library preparation was performed with the Illumina TruSeq Stranded total RNA kit. Paired-end sequencing was performed on one HiSeq2500
 lane for a total of five L. ferriphilumT samples, three from continuous cultures and two successful extracts
 from batch cultures with chalcopyrite. 
