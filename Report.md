@@ -155,7 +155,7 @@ With BWA, using the genome assembled and annotated on the first part of the anal
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
 
-By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping)
+By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping). and a compiled version here: [BWA_flagstat_tabel.tsv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/BWA_flagstat_tabel.tsv) .
 For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in sufficiently good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in the best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
 * What percentage of reads map to genes? 
@@ -173,10 +173,10 @@ Even-though fastQC already trimmed the sequences of bad quality reads HTseq also
 | tot sequences (fastqc)                   |    21793091 |    21987020 |     15822040 |     16166487 |    22349216 |
 | tot sequences (too low quality excluded) |     3615258 |     3258637 |     15169934 |     15434347 |     3550102 |
 | reads counted to genes                   |     1198697 |      786037 |      8611180 |      8742905 |     1027985 |
-| **% reads to genes                         | 33,15661012 | 24,12164963 |  56,76478223 |  56,64577193 | 28,95649195 ** |
+| % reads to genes                         | 33,15661012 | 24,12164963 |  56,76478223 |  56,64577193 | 28,95649195 |
 | Culture                                  | Continues   | Continues   | Chalcopyrite | Chalcopyrite | Continues   |
 
-Tabel X. tabel of number of reads mapped to genes. 
+Tabel 2. tabel of number of reads mapped to genes. 
 
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
@@ -206,7 +206,7 @@ dependence as well as look at possible differential expressions of the samples t
 
 ### Expression results: 
  
-The top 20 genes with the biggest differential expressions between the two cultures are shown in the heatmap below.  
+The top 20 most significan genes (padj value) are shown in the heatmap below.  
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
 fig X. heatmap of the 20 genes with most differentiating expressions. 
 
@@ -235,9 +235,11 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 | LFT_00338 | Trans-aconitate 2-methyltransferase          |  na           |
 | LFT_00339 | hypothetical protein                         | -            |
 | LFT_02533 | hypothetical protein                         | -            |
+
 Table 3. The 20 genes with most differential expressions in the two cultures. 
 
-Table 4 show the genes with the lowest (most negative) log2foldChange, no genes with padj val higher than 2e-10 are included hence the tabel only show significant results. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_log.csv)
+The 
+Table 4 show the genes with the lowest (most negative) log2foldChange, no genes with padj val higher than 2e-10 are included hence the table only show significant results. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_log.csv). 
 
 |              | Protein                                 | Category          |
 |-----------|-----------------------------------------|-------------------|
