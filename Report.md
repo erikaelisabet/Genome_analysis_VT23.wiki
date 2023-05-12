@@ -180,9 +180,8 @@ Tabel 2. tabel of number of reads mapped to genes.
 
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
-this might be RNA from parts of the genome that is not previously annotated. Genes that has not yet been found or such. 
 
-There is a lot of reads that does not map to genes in all samples and especially for the samples grown in a continuous culture. The RNA sequenced, map with a much higher percent to the contig but not to the genes. This might be due to some of the sequences belonging to tRNA and rRNA sequences. We only map and count the reads that map to protein coding regions. 
+There is a lot of reads that does not map to genes in all samples and especially for the samples grown in a continuous culture. see table 2. The RNA sequenced, map with a much higher percent to the contig but not to the genes. This might be due to some of the sequences belonging to tRNA and rRNA sequences. We only map and count the reads that map to protein coding regions. 
 
 * What do you interpret from your read coverage differences across the genome?
 
@@ -190,19 +189,16 @@ All genes are not expressed equally which is exactly what we want to investigate
 
 
 ## Read counts and visualisation
-From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file, and -s reverse due to our input data format originating from paired end illumna sequencing. ?????? 
-
-Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
+From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file. 
 
 
 ### This is not done. 
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
+Searching through the [HTseq output](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/05_Read_count) the range of mapped reads seemed to go from 0 mapped reads all the way up to Gene LFT_00419 coding for the Spore protein SP21 which had as many reads as 337046 mapped to it for one of the chalcopyrite samples. However very few genes had over 100 000 reads mapped to them and only a small fraction had zero reads mapped to them. 
 
-
-After the reads had been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chopopyrite of under continious conditions). DESeq then was applied for visualisation, estimating the variance-mean
+After the reads had been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chalcopyrite of under continuous conditions). DESeq then was applied for visualisation, estimating the variance-mean
 dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
-
 
 ### Expression results: 
  
