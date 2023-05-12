@@ -193,6 +193,8 @@ From the mapped bam files obtaiend from he BWA tool the reads was counted with H
 
 Choice of  reverse look it up...... https://chipster.csc.fi/manual/library-type-summary.html
 
+
+### This is not done. 
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 
@@ -234,9 +236,30 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 | LFT_02533 | hypothetical protein                         | -            |
 Table 3. The 20 genes with most differential expressions in the two cultures. 
 
+Table 4 show the genes with the lowest (most negative) log2foldChange, no genes with padj val higher than 2e-10 are included hence the tabel only show significant results. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_log.csv)
+
+|              | Protein                                 | Category          |
+|-----------|-----------------------------------------|-------------------|
+| LFT_01240 | Sulfite reductase [ferredoxin]          | sulfate reduction |
+| LFT_01755 | hypothetical protein                    | -                 |
+| LFT_01752 | hypothetical protein                    | -                 |
+| LFT_01753 | hypothetical protein                    | -                 |
+| LFT_01751 | hypothetical protein                    | -                 |
+| LFT_02301 | Adenylylsulfate reductase subunit beta  | sulfate reduction |
+| LFT_02302  | Adenylylsulfate reductase subunit alpha | sulfate reduction |
+| LFT_02504 | hypothetical protein                    | -                 |
+| LFT_02383  | L-ectoine synthase                      |                   |
+| LFT_00915 | hypothetical protein                    | -                 |
+| LFT_02384 | Ectoine dioxygenase                     | sulfate reduction |
+| LFT_02300 | Sulfate adenylyltransferase             | sulfate reduction |
+| LFT_02160 | hypothetical protein                    | -                 |
+
+Table 4. genes sorted by moste negative log2FoldChange 
+
+
 * If your expression results differ from those in the published article, why could it be?
 
-Just like in S. Christel et als article I found many mobility, Copper/silver resistance and Cadmium/cobalt/zinc resistant genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in hevy metal condition for the bacteria growing in chalcopyrite rich environment. 
+Just like in S. Christel et als article I found many mobility, Copper/silver resistance, Cadmium/cobalt/zinc resistance and sulfate reduction genes are among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. 
 
 
 * How do the different samples and replicates cluster together? PCA
@@ -245,7 +268,7 @@ Just like in S. Christel et als article I found many mobility, Copper/silver res
 
 Fig X. PCA plot of the samples differential expressions. 
 
-From this PCA plot we can se that the samples from different ** cultures have a PC1 87% variance in differential expression** . The clustering implies there is infact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
+From this PCA plot we can se that the samples from different cultures can be separated by the PC2, which intact explains 87% of the difference between them. The clustering implies there is intact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
 
 
 * What effect and implications has the p-value selection in the expression results?
@@ -254,13 +277,17 @@ A low p-value tells us that the differences in expression is so palpable that th
 
 
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+
 The q-value also accounts fo False Discovery Rate(FDR). [q-value](https://www.statisticshowto.com/q-value/ ) 
 The padj- score is the one to look at in our case due to this score accounts for falsely significant genes being found due to the large number of testing that is done. 
 
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?
+DESeq normalizes the results in order to account for different depths of coverages as well as RNA composition [Normalization](https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html). By normalization a gene that has a high expression in both samples does not give a much higher differential expression rate. Instead they are normalized to be comparable.  
+
 
 * What would you do to increase the statistical power of your expression analysis?
 
+I would use more samples from each culture in ordere to be sure any differences in expression does in fact come from the varying growing environments. 
 
 
 
