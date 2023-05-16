@@ -209,7 +209,7 @@ Fig 8. heatmap of the 20 genes with most differentiating expressions.
 
 Tabel 3 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
-and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_padj.csv) 
+and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_padj.csv). The genes was found in the prokka files by the grep function in bash. For example: grep LFT_02505 Lferriphilum.faa
 
 | Gene ID   | Protein                                      | Category                       | logFold Change    | padj                 |
 |-----------|----------------------------------------------|--------------------------------|-------------------|----------------------|
@@ -236,22 +236,6 @@ Table 3. The 20 genes with most differential expressions in the two cultures.
 The 
 Table 4 show the genes with the lowest (most negative) log2foldChange, no genes with padj val higher than 2e-10 are included hence the table only show significant results. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_log.csv). 
 
-|              | Protein                                 | Category          |
-|-----------|-----------------------------------------|-------------------|
-| LFT_01240 | Sulfite reductase [ferredoxin]          | sulfate reduction |
-| LFT_01755 | hypothetical protein                    | -                 |
-| LFT_01752 | hypothetical protein                    | -                 |
-| LFT_01753 | hypothetical protein                    | -                 |
-| LFT_01751 | hypothetical protein                    | -                 |
-| LFT_02301 | Adenylylsulfate reductase subunit beta  | sulfate reduction |
-| LFT_02302  | Adenylylsulfate reductase subunit alpha | sulfate reduction |
-| LFT_02504 | hypothetical protein                    | -                 |
-| LFT_02383  | L-ectoine synthase                      |                   |
-| LFT_00915 | hypothetical protein                    | -                 |
-| LFT_02384 | Ectoine dioxygenase                     | sulfate reduction |
-| LFT_02300 | Sulfate adenylyltransferase             | sulfate reduction |
-| LFT_02160 | hypothetical protein                    | -                 |
-
 | Gene ID   | Protein                                 | Category             | logFold Change    | padj                 |
 |-----------|-----------------------------------------|----------------------|-------------------|----------------------|
 | LFT_01240 | Sulfite reductase [ferredoxin]          | sulfate reduction    | -5.25045468735513 | 7.57290136726736e-54 |
@@ -263,19 +247,19 @@ Table 4 show the genes with the lowest (most negative) log2foldChange, no genes 
 | LFT_02302 | Adenylylsulfate reductase subunit alpha | sulfate reduction    | -4.49637603033278 | 1.2338885116595e-84  |
 | LFT_02504 | hypothetical protein                    | -                    | -3.10759799827307 | 1.74759039509481e-10 |
 | LFT_02383 | L-ectoine synthase                      |                      | -3.02114028746938 | 3.34500875008798e-16 |
-| LFT_02298 |               | -                    | -2.33630730512914 | 0.0244437128513367  |
-| LFT_02424 |                    | -                    | -2.28379190505066 | NA                   |
-| LFT_02382 |                    | -                    | -2.24363575698794 | 0.00293968794261652 |
-| LFT_01754 |                  | -                    | -2.2038240539715  | NA                   |
+| LFT_02298 |    hypothetical protein       | -                    | -2.33630730512914 | 0.0244437128513367  |
+| LFT_02424 |    Nitrogen regulatory protein P-II 1                |                  | -2.28379190505066 | NA                   |
+| LFT_02382 |    Diaminobutyrate--2-oxoglutarate transaminase        |               | -2.24363575698794 | 0.00293968794261652 |
+| LFT_01754 |    hypothetical protein       | -                    | -2.2038240539715  | NA                   |
 | LFT_00915 | hypothetical protein                    | -                    | -2.14070076429851 | 1.98724828405336e-15 |
 | LFT_02384 | Ectoine dioxygenase                     | sulfate reduction    | -2.14022876778665 | 8.32634744506906e-08 |
-| LFT_02502 |                    | -                    | -2.13710056574833 | 0.000941428327454853|
+| LFT_02502 |         hypothetical protein           | -                    | -2.13710056574833 | 0.000941428327454853|
 | LFT_02300 | Sulfate adenylyltransferase             | sulfate reduction    | -2.10744733938375 | 4.94108364561795e-24 |
-| LFT_02160 | hypothetical protein                    | -                    | -2.03305758352517 | 4.62649890213684e-16 |
-| LFT_02505 |                 | -                    | -2.01527012687959 | 0.00023238615106762 |
+| LFT_02160 | hypothetical protein             | -                    | -2.03305758352517 | 4.62649890213684e-16 |
+| LFT_02505 | hypothetical protein        | -                    | -2.01527012687959 | 0.00023238615106762 |
 
 
-Table 4. genes sorted by moste negative log2FoldChange 
+Table 4. Genes sorted by most negative log2FoldChange 
 
 
 * If your expression results differ from those in the published article, why could it be?
