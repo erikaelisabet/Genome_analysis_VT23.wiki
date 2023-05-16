@@ -202,7 +202,8 @@ dependence as well as look at possible differential expressions of the samples t
 
 ### Expression results: 
  
-The top 20 most significan genes are shown in the heatmap below.  
+# Show Heat map of all most most diff expressed and padj value higher than 0.01? 
+The top 20 most significant genes are shown in the heatmap below.  
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
 
 Fig 8. heatmap of the 20 genes with most differentiating expressions. 
@@ -233,7 +234,7 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 
 Table 3. The 20 genes with most differential expressions in the two cultures. 
 
-The 
+# DO over in r, show top 20 abs(log2foldChange)
 Table 4 show the genes with the lowest (most negative) log2foldChange, no genes with padj val higher than 2e-10 are included hence the table only show significant results. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_log.csv). 
 
 | Gene ID   | Protein                                 | Category             | logFold Change    | padj                 |
@@ -292,16 +293,12 @@ DESeq normalizes the results in order to account for different depths of coverag
 
 * What would you do to increase the statistical power of your expression analysis?
 
-I would use more samples from each culture in ordere to be sure any differences in expression does in fact come from the varying growing environments. 
-
+I would use more samples from each culture in order to be sure any differences in expression does in fact come from the varying growing environments. 
 
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/reslfc_MA.png)
 Fig X reslfc MA plot
 
-
-![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/gene_01752.png)
-Fig X. gene 01752, the the gene with most significant difference in expression 
 
 
 
