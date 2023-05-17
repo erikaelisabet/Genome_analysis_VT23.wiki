@@ -17,7 +17,7 @@ One long contig, aka a unitig including all genome data where expected since the
 | 2565990  | 22.93  |
 | 20477 | 1.00   |
 
-tabel 1. Canu output, contig info, full tabel can be seen here: [LFerriphilum.contigs.layout.tigInfo](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/canu_out/LFerriphilum.contigs.layout.tigInfo)
+Tabel 1. Canu output, contig info, full tabel can be seen here: [LFerriphilum.contigs.layout.tigInfo](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/01_DNA_ass/canu_out/LFerriphilum.contigs.layout.tigInfo)
 
 ## Assemble quality 
 
@@ -150,17 +150,17 @@ From the three phred score quality measures of the ERR2036629 reads we can say t
 
 ## Mapping
 ### BWA
-With BWA, using the genome assembled and annotated on the first part of the analysis the and the paired end pre-trimmed RNA sequences where mapped. the reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being zipped and exported from snowys local directory to a local one.
+With BWA, using the genome assembled and annotated in the first part of the analysis, the paired end pre-trimmed RNA sequences where mapped. The reference genome was first of all indexed then each experiments RNA was mapped to it and created each a sam file for each experiment sample. With the help of samtools the sam file was converted to bam format before being zipped and exported from snowys local directory to a local one.
 
 * What percentage of your reads map back to your contigs? Why do you think that is?
 
-By running samtools flagsat i can get a number on the number of reads that map back to my contigs. the tsv files containing all the samples map back percent can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping). and a compiled version here: [BWA_flagstat_tabel.tsv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/BWA_flagstat_tabel.tsv) .
+By running samtools flagsat information on the number of reads that mapped back to the contigs where made. The tsv files, containing all the samples map back percent,  can be found here [04_RNA_mapping](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/04_RNA_mapping). and a compiled version here: [BWA_flagstat_tabel.tsv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/BWA_flagstat_tabel.tsv) .
 For sample ERR2036629, 99.53% of the reads map back to the contig wich is close to 100% meaning all RNA reads most likely come from our bacteria and are in sufficiently good quality to be recognized.  Similar percentage of mapped sequences can be seen for all samples that grew in continuous cultures. However the chalcopyrite samples have much lower mapping percentage at around 70% in the best cases. This might be due to more contamination in the biomining samples and a trickier sample to get clean reads from. For these samples the reads might not all come from our bacteria and does not all seem to be in as good quality as to be recognized as a read agreeing with our contig. 
 
 * What percentage of reads map to genes? 
 
-In tabel X below the number of reads in total as well as the number of reads mapped to genes of the different samples are presented. 
-Even-though fastQC already trimmed the sequences of bad quality reads HTseq also has a quality check built in set as default to a- 10 to remove reads with lower quality than 10. these sequences are removed from the calculations of reads mapped to genes to calculate the percentage of genes mapped to reads drawn from only the reads with a properly good quality. 
+In tabel 2 below, the number of reads in total as well as the number of reads mapped to genes of the different samples are presented. 
+Even though fastQC already trimmed the sequences of bad quality reads HTseq also has a quality check built in set as default to a- 10 to remove reads with lower quality than 10. These sequences are removed from the calculations of reads mapped to genes. From this the percentage of reads mapped to genes are withheld from only the reads with a properly good quality. 
 
 
 |                                          | sample 29   | sample 30   | sample 31    | sample 32    | sample 33   |
@@ -180,7 +180,7 @@ Tabel 2. tabel of number of reads mapped to genes.
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
 
-There is a lot of reads that does not map to genes in all samples and especially for the samples grown in a continuous culture. see table 2. The RNA sequenced, map with a much higher percent to the contig but not to the genes. This might be due to some of the sequences belonging to tRNA and rRNA sequences. We only map and count the reads that map to protein coding regions. 
+There is a lot of reads that does not map to genes in all samples and especially for the samples grown in a continuous culture. See table 2. The RNA sequenced, map with a much higher percent to the contig but not to the genes. This might be due to some of the sequences belonging to tRNA and rRNA sequences. We only map and count the reads that map to protein coding regions. 
 
 * What do you interpret from your read coverage differences across the genome?
 
@@ -188,17 +188,17 @@ All genes are not expressed equally which is exactly what we want to investigate
 
 
 ## Read counts and visualisation
-From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file. 
+From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment reads was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file. 
 
 
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 Searching through the [HTseq output](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/05_Read_count) the range of mapped reads seemed to go from 0 mapped reads all the way up to Gene LFT_00419 coding for the Spore protein SP21 which had as many reads as 337046 mapped to it for one of the chalcopyrite samples. However very few genes had over 100 000 reads mapped to them and only a small fraction had zero reads mapped to them. 
 
-After the reads had been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chalcopyrite of under continuous conditions). DESeq then was applied for visualisation, estimating the variance-mean
-dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
-
 ### Expression results: 
+
+After the reads had been counted and labeled the output of all the experiments where put into a data frame including the condition each sample was taken from (chalcopyrite of under continuous conditions). DESeq then was applied for visualization, estimating the variance-mean
+dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
 
 | out of 2366 with nonzero total read count |            |
 |-------------------------------------------|------------|
@@ -208,20 +208,18 @@ dependence as well as look at possible differential expressions of the samples t
 | outliers [1]                              | : 0, 0%    |
 | low counts [2]                            | : 0, 0%    |
 
-Tabel 3. Summary of the differential expression results
+Tabel 3. Summary of differential expression results, calculated with DESeq. 
 
-
-
-The top 20 most diferentially expressed genes between the two cultures are shown in the heatmap below. Created by pheatmap tool and DESeq. [11_rscript.r](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/code/11_rscript.r)
+The top 20 most differentially expressed genes between the two cultures are shown in the heatmap below. Created by pheatmap tool and DESeq. [11_rscript.r](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/code/11_rscript.r)
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/heatmap.png)
 
 
 Fig 8. heatmap of the 20 genes with most differentiating expressions. 
 
-Tabel 4 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
+Tabel 4 below show a compilation of output data from the annotation of my novel annotated genome and information on what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
-and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv). The protein of which the genes belong to was found in the prokka outfile [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa) by  the grep function in bash. For example writing : grep LFT_02505 Lferriphilum.faa . The function of the protein was gathered from tha articke if the same protein was present in their analysis outcome or by serching for the protein in [Uniprot](https://www.uniprot.org/uniprotkb/Q9LZ66/entry) . The table show the 20 genes with the most differntially expressed genes between the two cultures, given by the log2foldChange.
+and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv). The protein of which the genes belong to was found in the prokka outfile [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa) by the grep function in bash. For example writing : grep LFT_02505 Lferriphilum.faa . The function of the protein was gathered from the article if the same protein was present in their analysis outcome or by searching for the protein in [Uniprot](https://www.uniprot.org/uniprotkb/Q9LZ66/entry) . The table show the 20 genes with the most differentially expressed genes between the two cultures, given by the log2foldChange.
 
 |      Gene ID     | log2FoldChange    | padj                 | Protein                                      | Function           |
 |-----------|-------------------|----------------------|----------------------------------------------|-----------------------|
@@ -249,20 +247,19 @@ and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis
 
 Table 4. Genes sorted by highest absolute value of log2FoldChange,  
 
-Within the 20 most differentiating protein expression the functions of the ones on top has functions connected to mobility, metal resistance, and sulfate reduction. As you can see in tabel 4 above the proteins connected to mobility is up regulated in the cultures grown with chacopyrite. The same applies for metal resistance/tolerance. On the other hand sulfate reduction is down regulated in chalcopyrite cultures compared to bacteria grown in under continuous conditions. 
+Within the 20 most differentiating protein expression the functions of the ones on top is connected to mobility, metal resistance, and sulfate reduction. As you can see in tabel 4 above the proteins connected to mobility is up regulated in the cultures grown with chacopyrite. The same applies for metal resistance/tolerance. On the other hand sulfate reduction is down regulated in chalcopyrite cultures compared to bacteria grown under continuous conditions. 
 
 * If your expression results differ from those in the published article, why could it be?
 
-Not all the same proteins can be found in my top 20 results, which might be due to differences the steps throughout the analysis. Possibly some of difference in amounts of the reads being counted by HTseq or differences in our annotated genome. However, just like in S. Christel et al, I also found mobility, Copper/silver resistance, and sulfate reduction genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. Both
-the Cation efflux system proteins and the Cbb3-type cytochrome c protein for metal resistance and the Flagellar biosynthetic protein FlhB   involved in mobility mechanisms can however be found in the articke as well as my own top 20. 
+Not all the same proteins can be found in my top 20 results, which might be due to differences the steps throughout the analysis. Possibly some of difference in amounts of the reads can come from the exclusion of counting by HTseq or differences in annotation of the genome. However, just like in S. Christel et al, I also found mobility, Copper/silver resistance, and sulfate reduction genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. Both the Cation efflux system proteins and the Cbb3-type cytochrome c protein for metal resistance and the Flagellar biosynthetic protein FlhB involved in mobility mechanisms can however be found in the article as well as my own top 20, figure 4. 
 
 * How do the different samples and replicates cluster together? PCA
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/PCA.png)
 
-Fig X. PCA plot of the samples differential expressions. 
+Fig 9. PCA plot of the samples differential expressions. 
 
-From this PCA plot we can se that the samples from different cultures can be separated by the PC1, which in fact explains 87% of the difference between them. The clustering implies there is in fact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
+From this PCA plot we can se that the samples from different cultures can be separated by the PC1, which in fact explains 87% of the difference between them. The clustering implies there is in fact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. Only 13% of the differences of the samples groups the samples in a way that would not help us discriminate between the two cultures. 
 
 * What effect and implications has the p-value selection in the expression results?
 
