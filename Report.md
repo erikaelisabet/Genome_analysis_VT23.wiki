@@ -235,7 +235,7 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 Table 3. The 20 genes with most differential expressions in the two cultures. 
 
 
-Table 4 show the genes with the most differntially expressed genes of the two cultures, given by the log2foldChange. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/results_ordered_by_log.csv)
+Table 4 show the genes with the most differntially expressed genes of the two cultures, given by the log2foldChange. The original table can be found here. [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv)
 
 |           | baseMean         | log2FoldChange    | lfcSE             | stat              | pvalue               | padj                 | Protein                                      |
 |-----------|------------------|-------------------|-------------------|-------------------|----------------------|----------------------|----------------------------------------------|
