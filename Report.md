@@ -160,7 +160,7 @@ For sample ERR2036629, 99.53% of the reads map back to the contig wich is close 
 * What percentage of reads map to genes? 
 
 In tabel 2 below, the number of reads in total as well as the number of reads mapped to genes of the different samples are presented. 
-Even though fastQC already trimmed the sequences of bad quality reads HTseq also has a quality check built in set as default to a- 10 to remove reads with lower quality than 10. These sequences are removed from the calculations of reads mapped to genes. From this the percentage of reads mapped to genes are withheld from only the reads with a properly good quality. 
+Even though fastQC already trimmed the sequences of bad quality reads HTseq also has a quality check built in set as default to a- 10 to remove reads with lower quality than 10. These sequences are removed from the calculations of reads mapped to genes. From this the percentage of reads mapped to genes are withheld from only the reads with a properly good quality. The total number of reads is collected from the fastQC output [multiqc_report.html](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/03_RNA_quality/fastqc_trimmed/multiqc_report.html) and count information such as reads mapped to no feature, reads not mapped due to ambiguousness and number of low quality reads come from the HTseq output of each sample [05_Read_count](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/05_Read_count). 
 
 
 |                                          | sample 29   | sample 30   | sample 31    | sample 32    | sample 33   |
