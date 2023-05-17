@@ -221,31 +221,33 @@ Tabel 4 below show a compilation of output data from the annotation of my novel 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
 and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv). The protein of which the genes belong to was found in the prokka outfile [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa) by the grep function in bash. For example writing : grep LFT_02505 Lferriphilum.faa . The function of the protein was gathered from the article if the same protein was present in their analysis outcome or by searching for the protein in [Uniprot](https://www.uniprot.org/uniprotkb/Q9LZ66/entry) . The table show the 20 genes with the most differentially expressed genes between the two cultures, given by the log2foldChange.
 
-|      Gene ID     | log2FoldChange    | padj                 | Protein                                      | Function           |
-|-----------|-------------------|----------------------|----------------------------------------------|-----------------------|
-| LFT_02531 | 5.54996606694893  | 1.6492161105023e-08  | hypotetical protein                          | -                     |
-| LFT_01790 | 5.5344972281133   | 1.40092051215272e-62 | hypotetical protein                          | -                     |
-| LFT_01240 | -5.25045468735513 | 7.3522710853322e-54  | Sulfite reductase [ferredoxin]               | sulfate reduction    |
-| LFT_01755 | -5.09230925968639 | 3.84498471563114e-47 | hypotetical protein                          | -                     |
-| LFT_01752 | -5.07402186110195 | 1.67508622886827e-78 | hypotetical protein                          | -                     |
-| LFT_02537 | 5.04889817123917  | 0.00118753227790416  | hypotetical protein                          | -                     |
-| LFT_01791 | 5.03298010010525  | 2.53531463359043e-38 | Cation efflux system protein CusB            | Metal tolerance      |
-| LFT_01753 | -4.94699266662018 | 2.2128726671132e-22  | hypotetical protein                          | -                     |
-| LFT_01793 | 4.86655656845745  | 4.85883254444248e-56 | Cation efflux system protein CusA            | Metal tolerance      |
-| LFT_01751 | -4.70193732825471 | 1.40490007321787e-24 | hypotetical protein                          | -                     |
-| LFT_01792 | 4.50813572651617  | 6.64966968055731e-23 | Cation efflux system protein CusA            | Metal tolerance      |
-| LFT_02302 | -4.49637603033278 | 1.19794017996979e-84 | Adenylylsulfate reductase subunit alpha      | sulfate reduction    |
-| LFT_02187 | 4.36380274828417  | 0.00146376262506435  | hypotetical protein                          | -                     |
-| LFT_01325 | 4.30399090575486  | 1.11261789940479e-57 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Metal tolerance      |
-| LFT_02527 | 4.18053410916961  | 1.72690808439146e-11 | Flagellar biosynthetic protein FlhB          | motility              |
-| LFT_02533 | 4.15089106552669  | 5.3508830874715e-28  | hypotetical protein                          | -                     |
-| LFT_01986 | 4.0075326846544   | 6.35993596196724e-23 | hypotetical protein                          | -                     |
-| LFT_01796 | 3.95325350800521  | 1.67869647259642e-32 | hypotetical protein                          | -                     |
-| LFT_02189 | 3.90946343262036  | 1.77891941640878e-06 | Regulatory protein AtoC                      | motility              |
-| LFT_02188 | 3.84627241912357  | 0.000426976694473588 | hypotetical protein                          | -                     |
+
+| Gene ID   | log2FoldChange | padj              | Protein                                      | Function          |
+|-----------|----------------|-------------------|----------------------------------------------|--------------------|
+| LFT_02531 | 5.55           | 1.65e-08          | hypotetical protein                          | -                  |
+| LFT_01790 | 5.53           | 1.40e-62          | hypotetical protein                          | -                  |
+| LFT_01240 | -5.25          | 7.35e-54          | Sulfite reductase [ferredoxin]               | sulfate reduction |
+| LFT_01755 | -5.09          | 3.84e-47          | hypotetical protein                          | -                  |
+| LFT_01752 | -5.07          | 1.68e-78          | hypotetical protein                          | -                  |
+| LFT_02537 | 5.05           | 0.0012            | hypotetical protein                          | -                  |
+| LFT_01791 | 5.03           | 2.54e-38          | Cation efflux system protein CusB            | Metal tolerance   |
+| LFT_01753 | -4.95          | 2.21e-22          | hypotetical protein                          | -                  |
+| LFT_01793 | 4.87           | 4.86e-56          | Cation efflux system protein CusA            | Metal tolerance   |
+| LFT_01751 | -4.70          | 1.40e-24          | hypotetical protein                          | -                  |
+| LFT_01792 | 4.51           | 6.65e-23          | Cation efflux system protein CusA            | Metal tolerance   |
+| LFT_02302 | -4.50          | 1.20e-84          | Adenylylsulfate reductase subunit alpha      | sulfate reduction |
+| LFT_02187 | 4.36           | 0.0015            | hypotetical protein                          | -                  |
+| LFT_01325 | 4.30           | 1.11e-57          | Cbb3-type cytochrome c oxidase subunit CcoN1 | Metal tolerance   |
+| LFT_02527 | 4.18           | 1.73e-11          | Flagellar biosynthetic protein FlhB          | motility          |
+| LFT_02533 | 4.15           | 5.35e-28          | hypotetical protein                          | -                  |
+| LFT_01986 | 4.01           | 6.36e-23          | hypotetical protein                          | -                  |
+| LFT_01796 | 3.95           | 1.68e-32          | hypotetical protein                          | -                  |
+| LFT_02189 | 3.91           | 1.78e-06          | Regulatory protein AtoC                      | motility          |
+| LFT_02188 | 3.85           | 0.00043           | hypotetical protein                          | -                  |
 
 
-Table 4. Genes sorted by highest absolute value of log2FoldChange,  
+Table 4. Genes sorted by highest absolute value of log2FoldChange
+
 
 Within the 20 most differentiating protein expression the functions of the ones on top is connected to mobility, metal resistance, and sulfate reduction. As you can see in tabel 4 above the proteins connected to mobility is up regulated in the cultures grown with chacopyrite. The same applies for metal resistance/tolerance. On the other hand sulfate reduction is down regulated in chalcopyrite cultures compared to bacteria grown under continuous conditions. 
 
@@ -281,5 +283,17 @@ DESeq normalizes the results in order to account for different depths of coverag
 I would use more samples from each culture in order to be sure any differences in expression does in fact come from the varying growing environments. 
 
 
+| Gene ID   | log2FoldChange | padj               | Protein                                      | Function          |
+|-----------|----------------|--------------------|----------------------------------------------|--------------------|
+| LFT_01240 | -5.25          | 7.35e-54           | Sulfite reductase [ferredoxin]               | sulfate reduction |
+| LFT_01791 | 5.03           | 2.54e-38           | Cation efflux system protein CusB            | Metal tolerance   |
+| LFT_01793 | 4.87           | 4.86e-56           | Cation efflux system protein CusA            | Metal tolerance   |
+| LFT_01792 | 4.51           | 6.65e-23           | Cation efflux system protein CusA            | Metal tolerance   |
+| LFT_02302 | -4.50          | 1.20e-84           | Adenylylsulfate reductase subunit alpha      | sulfate reduction |
+| LFT_01325 | 4.30           | 1.11e-57           | Cbb3-type cytochrome c oxidase subunit CcoN1 | Metal tolerance   |
+| LFT_02527 | 4.18           | 1.73e-11           | Flagellar biosynthetic protein FlhB          | motility          |
+| LFT_02189 | 3.91           | 1.78e-06           | Regulatory protein AtoC                      | motility          |
+
+Table 5. Genes sorted by highest absolute value of log2FoldChange, hypothetical proteins excluded. 
 
 
