@@ -250,10 +250,12 @@ and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis
 
 Table 4. Genes sorted by highest absolute value of log2FoldChange,  
 
+Within the 20 most differentiating protein expression the functions of the ones on top has functions connected to mobility, metal resistance, and sulfate reduction. As you can see in tabel 4 above the proteins connected to mobility is up regulated in the cultures grown with chacopyrite. The same applies for metal resistance/tolerance. On the other hand sulfate reduction is down regulated in chalcopyrite cultures compared to bacteria grown in under continuous conditions. 
 
 * If your expression results differ from those in the published article, why could it be?
 
-The exact same proteins can not be found in my top 20 results, which might be due to differences the steps throughout the analysis. Posibly some of difference in amounts of the reads being counted by HTseq or differences in our annotated genome. However, just like in S. Christel et al, I also found mobility, Copper/silver resistance, and sulfate reduction genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. 
+Not all the same proteins can be found in my top 20 results, which might be due to differences the steps throughout the analysis. Possibly some of difference in amounts of the reads being counted by HTseq or differences in our annotated genome. However, just like in S. Christel et al, I also found mobility, Copper/silver resistance, and sulfate reduction genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. Both
+the Cation efflux system proteins and the Cbb3-type cytochrome c protein for metal resistance and the Flagellar biosynthetic protein FlhB   involved in mobility mechanisms can however be found in the articke as well as my own top 20. 
 
 * How do the different samples and replicates cluster together? PCA
 
