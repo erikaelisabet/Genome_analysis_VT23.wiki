@@ -210,32 +210,7 @@ Fig 8. heatmap of the 20 genes with most differentiating expressions.
 
 Tabel 3 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
-and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_padj.csv). The genes was found in the prokka files by the grep function in bash. For example: grep LFT_02505 Lferriphilum.faa
-
-| Gene ID   | Protein                                      | Category                       | logFold Change    | padj                 |
-|-----------|----------------------------------------------|--------------------------------|-------------------|----------------------|
-| LFT_02302 | Adenylylsulfate reductase subunit alpha      | sulfate reduction              | -4.49637603033278 | 1.2338885116595e-84  |
-| LFT_01752 | hypothetical protein                         | -                              | -5.07402186110195 | 1.72535297538123e-78 |
-| LFT_01790 | hypothetical protein                         | -                              | 5.5344972281133   | 1.442959969618e-62   |
-| LFT_01325 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Cytochrome c                   | 4.30399090575486  | 1.14600584144103e-57 |
-| LFT_01793 | Cation efflux system protein CusA            | Copper/silver resistance       | 4.86655656845745  | 5.00463859290208e-56 |
-| LFT_01240 | Sulfite reductase [ferredoxin]               | sulfate reduction              | -5.25045468735513 | 7.57290136726736e-54 |
-| LFT_00333 | Flagellin                                    | Motility                       | 2.66983057115593  | 2.77479482806996e-53 |
-| LFT_01755 | hypothetical protein                         | -                              | -5.09230925968639 | 3.96036675908414e-47 |
-| LFT_00644 | Cobalt-zinc-cadmium resistance protein CzcA  | Cadmium/cobalt/zinc resistance | 3.47071500267584  | 8.83565671467891e-42 |
-| LFT_01795 | hypothetical protein                         | -                              | 3.58648979991053  | 6.01185195417665e-39 |
-| LFT_02525 | Flagellar biosynthesis protein FlhF          | Motility                       | 5.03298010010525  | 2.6113955038292e-38  |
-| LFT_00642 | Cobalt-zinc-cadmium resistance protein CzcC  | Cadmium/cobalt/zinc resistance | 3.95325350800521  | 1.72907155693892e-32 |
-| LFT_00334 | B-type flagellar hook-associated protein 2   | Motility                       | 3.78913465803606  | 2.56637131333031e-32 |
-| LFT_01791 | Cation efflux system protein CusB            | Copper/silver resistance       | 3.41533214751361  | 2.45328238032495e-30 |
-| LFT_00338 | Trans-aconitate 2-methyltransferase          | na                             | 2.48919176812159  | 1.06286662309689e-29 |
-| LFT_00339 | hypothetical protein                         | -                              | 3.38399021065448  | 1.36953141012031e-29 |
-| LFT_02533 | hypothetical protein                         | -                              | 2.7614714707503   | 2.1728914200175e-28  |
-
-Table 3. The 20 genes with most differential expressions in the two cultures. 
-
-
-Table 4 show the genes with the most differntially expressed genes of the two cultures, given by the log2foldChange. The original table can be found here. [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv)
+and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv). The protein of which the genes belong to was found in the prokka outfile [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa) by  the grep function in bash. For example writing : grep LFT_02505 Lferriphilum.faa . The function of the protein was gathered from tha articke if the same protein was present in their analysis outcome or by serching for the protein in [Uniprot](https://www.uniprot.org/uniprotkb/Q9LZ66/entry) . The table show the 20 genes with the most differntially expressed genes between the two cultures, given by the log2foldChange.
 
 |      Gene ID     | log2FoldChange    | padj                 | Protein                                      | Function           |
 |-----------|-------------------|----------------------|----------------------------------------------|-----------------------|
@@ -261,13 +236,12 @@ Table 4 show the genes with the most differntially expressed genes of the two cu
 | LFT_02188 | 3.84627241912357  | 0.000426976694473588 | hypotetical protein                          | -                     |
 
 
-Table 4. Genes sorted by highest absolue value of log2FoldChange,  
+Table 3. Genes sorted by highest absolute value of log2FoldChange,  
 
 
 * If your expression results differ from those in the published article, why could it be?
 
-Just like in S. Christel et als article I found many mobility, Copper/silver resistance, Cadmium/cobalt/zinc resistance and sulfate reduction genes are among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. 
-
+The exact same proteins can not be found in my top 20 results, which might be due to differences the steps throughout the analysis. Posibly some of difference in amounts of the reads being counted by HTseq or differences in our annotated genome. However, just like in S. Christel et al, I also found mobility, Copper/silver resistance, and sulfate reduction genes among the ones that vary in expression the most between the two cultures. This indicate mechanisms of surviving in heavy metal condition for the bacteria growing in chalcopyrite rich environment. 
 
 * How do the different samples and replicates cluster together? PCA
 
@@ -276,7 +250,6 @@ Just like in S. Christel et als article I found many mobility, Copper/silver res
 Fig X. PCA plot of the samples differential expressions. 
 
 From this PCA plot we can se that the samples from different cultures can be separated by the PC1, which in fact explains 87% of the difference between them. The clustering implies there is in fact a significant difference in expression for the samples of cultures grown under continues conditions and in chalcopyrite. 
-
 
 * What effect and implications has the p-value selection in the expression results?
 
@@ -289,7 +262,7 @@ The q-value also accounts fo False Discovery Rate(FDR). [q-value](https://www.st
 The padj- score is the one to look at in our case due to this score accounts for falsely significant genes being found due to the large number of testing that is done. 
 
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?
-DESeq normalizes the results in order to account for different depths of coverages as well as RNA composition [Normalization](https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html). By normalization a gene that has a high expression in both samples does not give a much higher differential expression rate. Instead they are normalized to be comparable.  
+DESeq normalizes the results in order to account for different depths of coverages as well as RNA composition [Normalization](https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html). By normalization of a gene that has a high expression in both samples does not give a much higher differential expression rate. Instead they are normalized to be comparable.  
 
 
 * What would you do to increase the statistical power of your expression analysis?
