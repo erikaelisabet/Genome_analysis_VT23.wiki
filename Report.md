@@ -68,7 +68,7 @@ The annotated genome is blasted to Leptospirillum ferriphilum YSK chromosome to 
 ![](https://raw.githubusercontent.com/erikaelisabet/Genome_analysis_VT23/main/act.png)
 Fig 2. Viualisation of synteny comparison to Leptospirillum ferriphilum YSK chromosome.
 
-Figure 2 show what the synteny are very conserved between the different strains of bacteria. It is reversed due to the comparison is made between sequences of different direction of the genome, the whole genome is hence not inverted. However, part of the genome seem to have shifted position (see left part of figure 2) this could probably be due to it is not set an origin. 
+Figure 2 show that the synteny are very conserved between the different strains of bacteria. It is reversed due to the comparison is made between sequences of different direction of the genome, the whole genome is hence not inverted. However, part of the genome seem to have shifted position (see left part of figure 2) this could probably be due to it is not set an origin. Smaller parts does not appear to be in the same places in the genome however with the red parts of Figure 2 implying translocations.  
 
 
 # Expession level 
