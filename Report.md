@@ -88,15 +88,14 @@ As trimmed RNA read was given in this project. Only one of the experiments (ERR2
  
 * How many reads have been discarded after trimming?
 
-24 278 349 untrimmed reads where present in the raw data. Post trimming from the autours of the paper (källla) 21 793 091 reads where left. Meaning 2 485 258 reads where excluded for experiment ERR2036629. The trimming made in my analysis did not remove quite as many reads. Only 525 242 of the reads was removed leaving 23 753 107. S. Christel et al. did use both a higher threshold for LEADING and TRAILING at 20 which most likely caused more reads to go beneath the minimum length (in the reference study set to 40) and hence less reads where kept.  
+24 278 349 untrimmed reads where present in the raw data. Post trimming, from the autours of the paper, 21 793 091 reads where left. Meaning 2 485 258 reads where excluded for experiment ERR2036629. The trimming made in my analysis did not remove quite as many reads. Only 525 242 of the reads was removed leaving 23 753 107. S. Christel et al. did use both a higher threshold for LEADING and TRAILING at 20 which most likely caused more reads to go beneath the minimum length (in the reference study set to 40) and hence less reads where kept.  
 
 * How can this affect your future analyses and results?
 
 Since some reads are excluded we have to be aware in further steps that the distribution of reads might have been put of a little bit. The removed read can not be assumed to have been removed equally from the parts of the genome and can hence caused an untrue expression distribution in later steps.
 
 ### Fastqc result
-Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic and trimmed previously by the autour of the article. We can see that the trimming has been done with trimmomatic sense there is shorter sequences where the adapters has been removed. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed.  
-High consistency of a sequenced base is indicated by greater values of Phred.
+Parts of the fastqc resluts of ERR2036629 shown below for untrimmed reads, trimmed by trimmomatic in this analysis and trimmed previously by the autour of the article. The trimmomatic trimmed read has similar results to the trimmed sequences we got as raw data which implies that the reads has bee successfully trimmed. High consistency of a sequenced base is indicated by greater values of Phred.
 
 ### Fastqc, untrimmed
 
