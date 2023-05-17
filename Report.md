@@ -241,7 +241,7 @@ Table 4 show the genes with the most differntially expressed genes of the two cu
 |-----------|------------------|-------------------|-------------------|-------------------|----------------------|----------------------|----------------------------------------------|----------------------------------|
 | LFT_02531 | 45.3986402415718 | 5.54996606694893  | 0.899749394005606 | 6.16834654618768  | 6.90077746998003e-10 | 1.6492161105023e-08  | hypotetical protein                          | - |
 | LFT_01790 | 444.16531365702  | 5.5344972281133   | 0.323853297014257 | 17.0895194803888  | 1.7763151041666e-65  | 1.40092051215272e-62 | hypotetical protein                          |- |
-| LFT_01240 | 195.010315312971 | -5.25045468735513 | 0.331630458384569 | -15.8322450625646 | 1.86448125579008e-56 | 7.3522710853322e-54  | Sulfite reductase [ferredoxin]               |
+| LFT_01240 | 195.010315312971 | -5.25045468735513 | 0.331630458384569 | -15.8322450625646 | 1.86448125579008e-56 | 7.3522710853322e-54  | Sulfite reductase [ferredoxin]               | sulfate reduction |
 | LFT_01755 | 129.29121559956  | -5.09230925968639 | 0.343888527351155 | -14.8080231082745 | 1.30007936285077e-49 | 3.84498471563114e-47 | hypotetical protein                          | - |
 | LFT_01752 | 217.721418946278 | -5.07402186110195 | 0.265236554522574 | -19.1301755907484 | 1.41596469050573e-81 | 1.67508622886827e-78 | hypotetical protein                          | - |
 | LFT_02537 | 11.5629887564259 | 5.04889817123917  | 1.33006442979461  | 3.79598014813375  | 0.00014706126687486  | 0.00118753227790416  | hypotetical protein                          | - |
@@ -295,34 +295,6 @@ DESeq normalizes the results in order to account for different depths of coverag
 
 I would use more samples from each culture in order to be sure any differences in expression does in fact come from the varying growing environments. 
 
-
-![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/reslfc_MA.png)
-Fig X reslfc MA plot
-
-
-
-
-| Gene ID   | Protein                                 | Category             | logFold Change    | padj                 |
-|-----------|-----------------------------------------|----------------------|-------------------|----------------------|
-| LFT_01240 | Sulfite reductase [ferredoxin]          | sulfate reduction    | -5.25045468735513 | 7.57290136726736e-54 |
-| LFT_01755 | hypothetical protein                    | -                    | -5.09230925968639 | 3.96036675908414e-47 |
-| LFT_01752 | hypothetical protein                    | -                    | -5.07402186110195 | 1.72535297538123e-78 |
-| LFT_01753 | hypothetical protein                    | -                    | -4.94699266662018 | 2.27927755272818e-22 |
-| LFT_01751 | hypothetical protein                    | -                    | -4.70193732825471 | 1.44705895115467e-24 |
-| LFT_02301 | Adenylylsulfate reductase subunit beta  | sulfate reduction    | -4.54364717373377 | 8.10610215088526e-15 |
-| LFT_02302 | Adenylylsulfate reductase subunit alpha | sulfate reduction    | -4.49637603033278 | 1.2338885116595e-84  |
-| LFT_02504 | hypothetical protein                    | -                    | -3.10759799827307 | 1.74759039509481e-10 |
-| LFT_02383 | L-ectoine synthase                      |                      | -3.02114028746938 | 3.34500875008798e-16 |
-| LFT_02298 |    hypothetical protein       | -                    | -2.33630730512914 | 0.0244437128513367  |
-| LFT_02424 |    Nitrogen regulatory protein P-II 1                |                  | -2.28379190505066 | NA                   |
-| LFT_02382 |    Diaminobutyrate--2-oxoglutarate transaminase        |               | -2.24363575698794 | 0.00293968794261652 |
-| LFT_01754 |    hypothetical protein       | -                    | -2.2038240539715  | NA                   |
-| LFT_00915 | hypothetical protein                    | -                    | -2.14070076429851 | 1.98724828405336e-15 |
-| LFT_02384 | Ectoine dioxygenase                     | sulfate reduction    | -2.14022876778665 | 8.32634744506906e-08 |
-| LFT_02502 |         hypothetical protein           | -                    | -2.13710056574833 | 0.000941428327454853|
-| LFT_02300 | Sulfate adenylyltransferase             | sulfate reduction    | -2.10744733938375 | 4.94108364561795e-24 |
-| LFT_02160 | hypothetical protein             | -                    | -2.03305758352517 | 4.62649890213684e-16 |
-| LFT_02505 | hypothetical protein        | -                    | -2.01527012687959 | 0.00023238615106762 |
 
 
 
