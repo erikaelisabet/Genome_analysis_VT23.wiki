@@ -201,6 +201,18 @@ dependence as well as look at possible differential expressions of the samples t
 
 ### Expression results: 
 
+| out of 2366 with nonzero total read count |            |
+|-------------------------------------------|------------|
+| adjusted p-value <                        | 0.1        |
+| LFC > 0 (up)                              | : 390, 16% |
+| LFC < 0 (down)                            | : 394, 17% |
+| outliers [1]                              | : 0, 0%    |
+| low counts [2]                            | : 0, 0%    |
+
+Tabel 3. Summary of the differential expression results
+
+
+
 The top 20 most diferentially expressed genes between the two cultures are shown in the heatmap below. Created by pheatmap tool and DESeq. [11_rscript.r](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/code/11_rscript.r)
 
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/heatmap.png)
@@ -208,7 +220,7 @@ The top 20 most diferentially expressed genes between the two cultures are shown
 
 Fig 8. heatmap of the 20 genes with most differentiating expressions. 
 
-Tabel 3 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
+Tabel 4 below show a compilation of output data from the annotation of my novel annotated genome and information on in what genes the expression varies the most from the mapping and read count steps of the analysis. The prokka output and the read count data can be found here: 
 [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa)
 and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/resOrdered_l2fc.csv). The protein of which the genes belong to was found in the prokka outfile [Lferriphilum.faa](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/02_DNA_ann/prokka_out/Lferriphilum.faa) by  the grep function in bash. For example writing : grep LFT_02505 Lferriphilum.faa . The function of the protein was gathered from tha articke if the same protein was present in their analysis outcome or by serching for the protein in [Uniprot](https://www.uniprot.org/uniprotkb/Q9LZ66/entry) . The table show the 20 genes with the most differntially expressed genes between the two cultures, given by the log2foldChange.
 
@@ -236,7 +248,7 @@ and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis
 | LFT_02188 | 3.84627241912357  | 0.000426976694473588 | hypotetical protein                          | -                     |
 
 
-Table 3. Genes sorted by highest absolute value of log2FoldChange,  
+Table 4. Genes sorted by highest absolute value of log2FoldChange,  
 
 
 * If your expression results differ from those in the published article, why could it be?
@@ -262,6 +274,7 @@ The q-value also accounts fo False Discovery Rate(FDR). [q-value](https://www.st
 The padj- score is the one to look at in our case due to this score accounts for falsely significant genes being found due to the large number of testing that is done. 
 
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?
+
 DESeq normalizes the results in order to account for different depths of coverages as well as RNA composition [Normalization](https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html). By normalization of a gene that has a high expression in both samples does not give a much higher differential expression rate. Instead they are normalized to be comparable.  
 
 
