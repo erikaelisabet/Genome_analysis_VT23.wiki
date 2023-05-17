@@ -201,10 +201,10 @@ After the reads had been counted and labeled the output of all the experiments w
 dependence as well as look at possible differential expressions of the samples taken from the differing conditions in their living-environments. 
 
 ### Expression results: 
- 
-# Show Heat map of all most most diff expressed and padj value higher than 0.01? 
-The top 20 most significant genes are shown in the heatmap below.  
-![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/heatmap.png)
+
+The top 20 most diferentially expressed genes between the two cultures are shown in the heatmap below. Created by pheatmap tool and DESeq. [11_rscript.r](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/code/11_rscript.r)
+
+[heatmap.png](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/heatmap.png)
 
 Fig 8. heatmap of the 20 genes with most differentiating expressions. 
 
@@ -234,33 +234,33 @@ and here: [results_ordered_by_padj.csv](https://github.com/erikaelisabet/Genome_
 
 Table 3. The 20 genes with most differential expressions in the two cultures. 
 
-# DO over in r, show top 20 abs(log2foldChange)
-Table 4 show the genes with the lowest (most negative) log2foldChange, no genes with padj val higher than 2e-10 are included hence the table only show significant results. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/results_ordered_by_log.csv). 
 
-| Gene ID   | Protein                                 | Category             | logFold Change    | padj                 |
-|-----------|-----------------------------------------|----------------------|-------------------|----------------------|
-| LFT_01240 | Sulfite reductase [ferredoxin]          | sulfate reduction    | -5.25045468735513 | 7.57290136726736e-54 |
-| LFT_01755 | hypothetical protein                    | -                    | -5.09230925968639 | 3.96036675908414e-47 |
-| LFT_01752 | hypothetical protein                    | -                    | -5.07402186110195 | 1.72535297538123e-78 |
-| LFT_01753 | hypothetical protein                    | -                    | -4.94699266662018 | 2.27927755272818e-22 |
-| LFT_01751 | hypothetical protein                    | -                    | -4.70193732825471 | 1.44705895115467e-24 |
-| LFT_02301 | Adenylylsulfate reductase subunit beta  | sulfate reduction    | -4.54364717373377 | 8.10610215088526e-15 |
-| LFT_02302 | Adenylylsulfate reductase subunit alpha | sulfate reduction    | -4.49637603033278 | 1.2338885116595e-84  |
-| LFT_02504 | hypothetical protein                    | -                    | -3.10759799827307 | 1.74759039509481e-10 |
-| LFT_02383 | L-ectoine synthase                      |                      | -3.02114028746938 | 3.34500875008798e-16 |
-| LFT_02298 |    hypothetical protein       | -                    | -2.33630730512914 | 0.0244437128513367  |
-| LFT_02424 |    Nitrogen regulatory protein P-II 1                |                  | -2.28379190505066 | NA                   |
-| LFT_02382 |    Diaminobutyrate--2-oxoglutarate transaminase        |               | -2.24363575698794 | 0.00293968794261652 |
-| LFT_01754 |    hypothetical protein       | -                    | -2.2038240539715  | NA                   |
-| LFT_00915 | hypothetical protein                    | -                    | -2.14070076429851 | 1.98724828405336e-15 |
-| LFT_02384 | Ectoine dioxygenase                     | sulfate reduction    | -2.14022876778665 | 8.32634744506906e-08 |
-| LFT_02502 |         hypothetical protein           | -                    | -2.13710056574833 | 0.000941428327454853|
-| LFT_02300 | Sulfate adenylyltransferase             | sulfate reduction    | -2.10744733938375 | 4.94108364561795e-24 |
-| LFT_02160 | hypothetical protein             | -                    | -2.03305758352517 | 4.62649890213684e-16 |
-| LFT_02505 | hypothetical protein        | -                    | -2.01527012687959 | 0.00023238615106762 |
+Table 4 show the genes with the most differntially expressed genes of the two cultures, given by the log2foldChange. The original table can be found here. [results_ordered_by_log.csv](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/results_ordered_by_log.csv)
 
+|           | baseMean         | log2FoldChange    | lfcSE             | stat              | pvalue               | padj                 | Protein                                      |
+|-----------|------------------|-------------------|-------------------|-------------------|----------------------|----------------------|----------------------------------------------|
+| LFT_02531 | 45.3986402415718 | 5.54996606694893  | 0.899749394005606 | 6.16834654618768  | 6.90077746998003e-10 | 1.6492161105023e-08  | hypotetical protein                          |
+| LFT_01790 | 444.16531365702  | 5.5344972281133   | 0.323853297014257 | 17.0895194803888  | 1.7763151041666e-65  | 1.40092051215272e-62 | hypotetical protein                          |
+| LFT_01240 | 195.010315312971 | -5.25045468735513 | 0.331630458384569 | -15.8322450625646 | 1.86448125579008e-56 | 7.3522710853322e-54  | Sulfite reductase [ferredoxin]               |
+| LFT_01755 | 129.29121559956  | -5.09230925968639 | 0.343888527351155 | -14.8080231082745 | 1.30007936285077e-49 | 3.84498471563114e-47 | hypotetical protein                          |
+| LFT_01752 | 217.721418946278 | -5.07402186110195 | 0.265236554522574 | -19.1301755907484 | 1.41596469050573e-81 | 1.67508622886827e-78 | hypotetical protein                          |
+| LFT_02537 | 11.5629887564259 | 5.04889817123917  | 1.33006442979461  | 3.79598014813375  | 0.00014706126687486  | 0.00118753227790416  | hypotetical protein                          |
+| LFT_01791 |   20154682.57.00 | 5.03298010010525  | 0.376991979787025 | 13.3503638537577  | 1.17871770792454e-40 | 2.53531463359043e-38 | Cation efflux system protein CusB            |
+| LFT_01753 | 48.6229529002629 | -4.94699266662018 | 0.487055903488889 | -10.156929894872  | 3.08642426097784e-24 | 2.2128726671132e-22  | hypotetical protein                          |
+| LFT_01793 | 420.63418932533  | 4.86655656845745  | 0.301218908831046 | 16.156212062992   | 1.0268031581662e-58  | 4.85883254444248e-56 | Cation efflux system protein CusA            |
+| LFT_01751 | 60.8632207734162 | -4.70193732825471 | 0.440556665386143 | -10.6727186254997 | 1.36571013034704e-26 | 1.40490007321787e-24 | hypotetical protein                          |
+| LFT_01792 | 120.175632722699 | 4.50813572651617  | 0.438553441533737 | 10.2795584290709  | 8.71258495761946e-25 | 6.64966968055731e-23 | Cation efflux system protein CusA            |
+| LFT_02302 | 463.946266927216 | -4.49637603033278 | 0.226073013859709 | -19.8890436039529 | 5.06314530840993e-88 | 1.19794017996979e-84 | Adenylylsulfate reductase subunit alpha      |
+| LFT_02187 | 13.7958966223144 | 4.36380274828417  | 1.16927872462385  | 3.73204665097109  | 0.000189930315255602 | 0.00146376262506435  | hypotetical protein                          |
+| LFT_01325 | 4163.41911346607 | 4.30399090575486  | 0.262422392213205 | 16.4010047673755  | 1.88101081894302e-60 | 1.11261789940479e-57 | Cbb3-type cytochrome c oxidase subunit CcoN1 |
+| LFT_02527 | 55.4563900577161 | 4.18053410916961  | 0.578191893930693 | 7.23035752153026  | 4.81724148646815e-13 | 1.72690808439146e-11 | Flagellar biosynthetic protein FlhB          |
+| LFT_02533 | 194.702498736521 | 4.15089106552669  | 0.36418923870199  | 11.3976214133095  | 4.29698979974465e-30 | 5.3508830874715e-28  | hypotetical protein                          |
+| LFT_01986 | 124.874696857778 | 4.0075326846544   | 0.389572155978323 | 10.2870100523236  | 8.0641622510151e-25  | 6.35993596196724e-23 | hypotetical protein                          |
+| LFT_01796 | 200.153623375747 | 3.95325350800521  | 0.321272238687171 | 12.304995676438   | 8.51409876211204e-35 | 1.67869647259642e-32 | hypotetical protein                          |
+| LFT_02189 | 30.6176981096505 | 3.90946343262036  | 0.735040763665564 | 5.3187028881559   | 1.04509636044303e-07 | 1.77891941640878e-06 | Regulatory protein AtoC                      |
+| LFT_02188 | 20.7663179782313 | 3.84627241912357  | 0.941943969448542 | 4.08333461848623  | 4.43940265598067e-05 | 0.000426976694473588 | hypotetical protein                          |
 
-Table 4. Genes sorted by most negative log2FoldChange 
+Table 4. Genes sorted by highest absolue value of log2FoldChange,  
 
 
 * If your expression results differ from those in the published article, why could it be?
@@ -299,6 +299,30 @@ I would use more samples from each culture in order to be sure any differences i
 ![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/04_RNA_mapping/DESeq_out/reslfc_MA.png)
 Fig X reslfc MA plot
 
+
+
+
+| Gene ID   | Protein                                 | Category             | logFold Change    | padj                 |
+|-----------|-----------------------------------------|----------------------|-------------------|----------------------|
+| LFT_01240 | Sulfite reductase [ferredoxin]          | sulfate reduction    | -5.25045468735513 | 7.57290136726736e-54 |
+| LFT_01755 | hypothetical protein                    | -                    | -5.09230925968639 | 3.96036675908414e-47 |
+| LFT_01752 | hypothetical protein                    | -                    | -5.07402186110195 | 1.72535297538123e-78 |
+| LFT_01753 | hypothetical protein                    | -                    | -4.94699266662018 | 2.27927755272818e-22 |
+| LFT_01751 | hypothetical protein                    | -                    | -4.70193732825471 | 1.44705895115467e-24 |
+| LFT_02301 | Adenylylsulfate reductase subunit beta  | sulfate reduction    | -4.54364717373377 | 8.10610215088526e-15 |
+| LFT_02302 | Adenylylsulfate reductase subunit alpha | sulfate reduction    | -4.49637603033278 | 1.2338885116595e-84  |
+| LFT_02504 | hypothetical protein                    | -                    | -3.10759799827307 | 1.74759039509481e-10 |
+| LFT_02383 | L-ectoine synthase                      |                      | -3.02114028746938 | 3.34500875008798e-16 |
+| LFT_02298 |    hypothetical protein       | -                    | -2.33630730512914 | 0.0244437128513367  |
+| LFT_02424 |    Nitrogen regulatory protein P-II 1                |                  | -2.28379190505066 | NA                   |
+| LFT_02382 |    Diaminobutyrate--2-oxoglutarate transaminase        |               | -2.24363575698794 | 0.00293968794261652 |
+| LFT_01754 |    hypothetical protein       | -                    | -2.2038240539715  | NA                   |
+| LFT_00915 | hypothetical protein                    | -                    | -2.14070076429851 | 1.98724828405336e-15 |
+| LFT_02384 | Ectoine dioxygenase                     | sulfate reduction    | -2.14022876778665 | 8.32634744506906e-08 |
+| LFT_02502 |         hypothetical protein           | -                    | -2.13710056574833 | 0.000941428327454853|
+| LFT_02300 | Sulfate adenylyltransferase             | sulfate reduction    | -2.10744733938375 | 4.94108364561795e-24 |
+| LFT_02160 | hypothetical protein             | -                    | -2.03305758352517 | 4.62649890213684e-16 |
+| LFT_02505 | hypothetical protein        | -                    | -2.01527012687959 | 0.00023238615106762 |
 
 
 
