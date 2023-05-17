@@ -192,7 +192,6 @@ All genes are not expressed equally which is exactly what we want to investigate
 From the mapped bam files obtaiend from he BWA tool the reads was counted with HTseq. Each experiment expressions was counted and label in accordance with the annotated genome gained from previous annotationstep (see Prokka). The input gff file containing the sequences was prior to the analysis manually pruned of the longer nucleotide sequences at the end of the file. In HTseq the type was set to CDS in accordance to the third column in our gff file. 
 
 
-### This is not done. 
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 Searching through the [HTseq output](https://github.com/erikaelisabet/Genome_analysis_VT23/tree/main/analyses/05_Read_count) the range of mapped reads seemed to go from 0 mapped reads all the way up to Gene LFT_00419 coding for the Spore protein SP21 which had as many reads as 337046 mapped to it for one of the chalcopyrite samples. However very few genes had over 100 000 reads mapped to them and only a small fraction had zero reads mapped to them. 
@@ -204,7 +203,8 @@ dependence as well as look at possible differential expressions of the samples t
 
 The top 20 most diferentially expressed genes between the two cultures are shown in the heatmap below. Created by pheatmap tool and DESeq. [11_rscript.r](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/code/11_rscript.r)
 
-[heatmap.png](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/heatmap.png)
+![](https://github.com/erikaelisabet/Genome_analysis_VT23/blob/main/analyses/heatmap.png)
+
 
 Fig 8. heatmap of the 20 genes with most differentiating expressions. 
 
