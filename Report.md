@@ -226,7 +226,7 @@ and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis
 |-----------|----------------|-------------------|----------------------------------------------|--------------------|
 | LFT_02531 | 5.55           | 1.65e-08          | hypotetical protein                          | -                  |
 | LFT_01790 | 5.53           | 1.40e-62          | hypotetical protein                          | -                  |
-| LFT_01240 | -5.25          | 7.35e-54          | Sulfite reductase [ferredoxin]               | sulfate reduction |
+| LFT_01240 | -5.25          | 7.35e-54          | Sulfite reductase [ferredoxin]               | Energy metabolism |
 | LFT_01755 | -5.09          | 3.84e-47          | hypotetical protein                          | -                  |
 | LFT_01752 | -5.07          | 1.68e-78          | hypotetical protein                          | -                  |
 | LFT_02537 | 5.05           | 0.0012            | hypotetical protein                          | -                  |
@@ -235,14 +235,14 @@ and here: [resOrdered_l2fc.csv](https://github.com/erikaelisabet/Genome_analysis
 | LFT_01793 | 4.87           | 4.86e-56          | Cation efflux system protein CusA            | Metal tolerance   |
 | LFT_01751 | -4.70          | 1.40e-24          | hypotetical protein                          | -                  |
 | LFT_01792 | 4.51           | 6.65e-23          | Cation efflux system protein CusA            | Metal tolerance   |
-| LFT_02302 | -4.50          | 1.20e-84          | Adenylylsulfate reductase subunit alpha      | sulfate reduction |
+| LFT_02302 | -4.50          | 1.20e-84          | Adenylylsulfate reductase subunit alpha      | Energy metabolism |
 | LFT_02187 | 4.36           | 0.0015            | hypotetical protein                          | -                  |
 | LFT_01325 | 4.30           | 1.11e-57          | Cbb3-type cytochrome c oxidase subunit CcoN1 | Metal tolerance   |
-| LFT_02527 | 4.18           | 1.73e-11          | Flagellar biosynthetic protein FlhB          | motility          |
+| LFT_02527 | 4.18           | 1.73e-11          | Flagellar biosynthetic protein FlhB          | Motility          |
 | LFT_02533 | 4.15           | 5.35e-28          | hypotetical protein                          | -                  |
 | LFT_01986 | 4.01           | 6.36e-23          | hypotetical protein                          | -                  |
 | LFT_01796 | 3.95           | 1.68e-32          | hypotetical protein                          | -                  |
-| LFT_02189 | 3.91           | 1.78e-06          | Regulatory protein AtoC                      | motility          |
+| LFT_02189 | 3.91           | 1.78e-06          | Regulatory protein AtoC                      | Motility          |
 | LFT_02188 | 3.85           | 0.00043           | hypotetical protein                          | -                  |
 
 
@@ -282,4 +282,13 @@ DESeq normalizes the results in order to account for different depths of coverag
 
 I would use more samples from each culture in order to be sure any differences in expression does in fact come from the varying growing environments. 
 
-
+| Gene ID   | log2FoldChange | padj              | Protein                                      | Function          |
+|-----------|----------------|-------------------|----------------------------------------------|--------------------|
+| LFT_01240 | -5.25          | 7.35e-54          | Sulfite reductase [ferredoxin]               | Energy metabolism |
+| LFT_01791 | 5.03           | 2.54e-38          | Cation efflux system protein CusB            | Metal tolerance   |
+| LFT_01793 | 4.87           | 4.86e-56          | Cation efflux system protein CusA            | Metal tolerance   |
+| LFT_01792 | 4.51           | 6.65e-23          | Cation efflux system protein CusA            | Metal tolerance   |
+| LFT_02302 | -4.50          | 1.20e-84          | Adenylylsulfate reductase subunit alpha      | Energy metabolism |
+| LFT_01325 | 4.30           | 1.11e-57          | Cbb3-type cytochrome c oxidase subunit CcoN1 | Metal tolerance   |
+| LFT_02527 | 4.18           | 1.73e-11          | Flagellar biosynthetic protein FlhB          | Motility          |
+| LFT_02189 | 3.91           | 1.78e-06          | Regulatory protein AtoC                      | Motility          |
